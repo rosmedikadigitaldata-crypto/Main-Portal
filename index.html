@@ -1,1 +1,380 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Minimalis</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            portal: {
+              bg: '#0F172A',       // Dark Slate Gray (60% Dominan)
+              card: '#1E293B',     // Slate Gray Card (30% Sekunder)
+              cardHover: '#243347',// Slightly lighter Slate on hover
+              text: '#F8FAFC',     // Crisp Off-White Text
+              muted: '#94A3B8',    // Cool Gray Sub-text
+              border: '#334155',   // Subtle Dark Border Gray
+              blue: '#3B82F6',     // Gemini Vibrant Blue
+              sky: '#38BDF8',      // Gemini Light Blue Glow
+              blueSoft: '#1E3A5F', // Deep Blue-Slate Tint
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Efek pendaran neon biru aktif ala Gemini */
+    @keyframes neonPulse {
+      0%, 100% {
+        opacity: 0.7;
+        transform: scaleX(1);
+      }
+      50% {
+        opacity: 1;
+        transform: scaleX(1.06);
+      }
+    }
+
+    @keyframes neonLineFlow {
+      0% {
+        background-position: 0% 50%;
+      }
+      100% {
+        background-position: 200% 50%;
+      }
+    }
+
+    .gemini-glow {
+      background: radial-gradient(
+        60% 100% at 50% 100%,
+        rgba(56, 189, 248, 0.55) 0%,
+        rgba(37, 99, 235, 0.45) 40%,
+        rgba(15, 23, 42, 0) 100%
+      );
+      filter: blur(36px);
+      animation: neonPulse 3.6s ease-in-out infinite;
+    }
+
+    .neon-top-bar {
+      background: linear-gradient(90deg, #1E293B, #2563EB, #38BDF8, #60A5FA, #2563EB, #1E293B);
+      background-size: 200% 100%;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8), 0 0 24px rgba(37, 99, 235, 0.55);
+      animation: neonLineFlow 4s linear infinite;
+    }
+
+    .neon-text {
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.65), 0 0 28px rgba(37, 99, 235, 0.45);
+    }
+
+    .neon-dot {
+      box-shadow: 0 0 8px #38BDF8, 0 0 16px rgba(56, 189, 248, 0.75);
+      animation: neonPulse 2s ease-in-out infinite;
+    }
+
+    /* Logo ROS diam di tempat, animasi wave hanya pada gradien warna neonnya */
+    .ros-logo-svg {
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.6))
+              drop-shadow(0 0 24px rgba(37, 99, 235, 0.45));
+    }
+
+    /* Transisi halus untuk efek hover kartu & logo */
+    .logo-card {
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.16),
+                  0 8px 24px -10px rgba(37, 99, 235, 0.35);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  background-color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    .logo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45),
+                  0 0 32px -4px rgba(37, 99, 235, 0.45),
+                  inset 0 0 16px rgba(56, 189, 248, 0.12);
+    }
+
+    .logo-card:active {
+      transform: translateY(-1px);
+    }
+
+    .logo-svg {
+      transition: color 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .logo-card:hover .logo-svg {
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.85));
+    }
+
+    /* Animasi toast notifikasi */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 16px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.25s ease forwards;
+    }
+  </style>
+</head>
+<body class="relative bg-portal-bg text-portal-text min-h-screen flex flex-col justify-between antialiased overflow-x-hidden selection:bg-portal-blue/15 selection:text-portal-blue">
+
+  <!-- Dekorasi latar atas gradien neon biru aktif ala Gemini -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 h-1 neon-top-bar z-20"></div>
+
+  <!-- Pendaran cahaya neon biru aktif di bagian bawah layar -->
+  <div class="pointer-events-none fixed inset-x-0 bottom-0 h-56 gemini-glow z-0"></div>
+
+  <!-- Header -->
+  <header class="relative z-10 w-full max-w-6xl mx-auto px-6 pt-14 pb-8 sm:pt-20 sm:pb-12 text-center">
+    <!-- Badge Status Minimalis -->
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-portal-card/90 border border-portal-sky/30 text-xs font-medium text-portal-muted mb-6 shadow-[0_0_16px_rgba(56,189,248,0.18)]">
+      <span class="w-2 h-2 rounded-full bg-gradient-to-r from-portal-blue to-portal-sky neon-dot"></span>
+      <span>Single Sign-On &middot; Akses Terpadu</span>
+    </div>
+
+    <div class="flex flex-col items-center justify-center">
+      <h1 class="text-lg sm:text-xl font-medium tracking-wide text-portal-muted mb-2">
+        Welcome to
+      </h1>
+      <!-- Logo ROS Inline SVG dengan gradien neon biru & animasi wave pada warna -->
+      <div class="w-56 sm:w-72 py-2 flex items-center justify-center" aria-label="ROS">
+        <svg
+          class="ros-logo-svg w-full h-auto overflow-visible"
+          viewBox="0 0 420 96"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+        >
+          <defs>
+            <linearGradient
+              id="rosNeonGradient"
+              x1="0%"
+              y1="0%"
+              x2="200%"
+              y2="0%"
+              gradientUnits="userSpaceOnUse"
+              spreadMethod="repeat"
+            >
+              <stop offset="0%" stop-color="#1D4ED8" />
+              <stop offset="25%" stop-color="#3B82F6" />
+              <stop offset="50%" stop-color="#38BDF8" />
+              <stop offset="75%" stop-color="#67E8F9" />
+              <stop offset="100%" stop-color="#1D4ED8" />
+              <animateTransform
+                attributeName="gradientTransform"
+                type="translate"
+                from="-420 0"
+                to="420 0"
+                dur="4s"
+                repeatCount="indefinite"
+              />
+            </linearGradient>
+          </defs>
+
+          <!-- Huruf R -->
+          <g class="ros-letter ros-letter-r">
+            <path
+              fill="url(#rosNeonGradient)"
+              d="M22 6H98C122 6 134 18 134 34C134 46 126 56 112 60L136 90H102L80 62H46V90H18V46H92C100 46 105 41 105 35C105 28 100 24 92 24H4L22 6Z"
+            />
+          </g>
+
+          <!-- Huruf O -->
+          <g class="ros-letter ros-letter-o">
+            <path
+              fill="url(#rosNeonGradient)"
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M210 6C255 6 280 23 280 48C280 73 255 90 210 90C165 90 140 73 140 48C140 23 165 6 210 6ZM210 26C184 26 171 34 171 48C171 62 184 70 210 70C236 70 249 62 249 48C249 34 236 26 210 26Z"
+            />
+          </g>
+
+          <!-- Huruf S -->
+          <g class="ros-letter ros-letter-s">
+            <path
+              fill="url(#rosNeonGradient)"
+              d="M326 6H412L395 25H328C320 25 316 28 316 32C316 36 320 39 328 39H378C401 39 415 50 415 65C415 81 400 90 375 90H292L309 71H374C382 71 386 68 386 64C386 59 382 57 374 57H325C301 57 287 46 287 31C287 16 302 6 326 6Z"
+            />
+          </g>
+        </svg>
+      </div>
+    </div>
+    <p class="mt-3 text-sm sm:text-base text-portal-muted max-w-lg mx-auto leading-relaxed">
+      Pilih salah satu layanan di bawah ini untuk langsung masuk ke ruang kerja Anda.
+    </p>
+  </header>
+
+  <!-- Main Content: Grid Horizontal 3 Logo Landscape Interaktif -->
+  <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 pb-16 flex items-center justify-center">
+    <div class="w-full grid grid-cols-3 gap-2.5 sm:gap-6">
+
+      <!-- Kartu Logo 1 (Landscape) -->
+      <a
+        href="https://example.com/dashboard"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-name="Dashboard Utama"
+        class="logo-card group relative flex flex-col items-center justify-center gap-2.5 sm:gap-4 p-3 sm:p-6 rounded-xl sm:rounded-2xl bg-portal-card/90 backdrop-blur-sm border-[1.5px] border-portal-sky/25 hover:border-portal-sky hover:bg-portal-cardHover text-center focus:outline-none focus:ring-2 focus:ring-portal-sky/60 overflow-hidden"
+      >
+        <!-- Garis neon aktif tipis di bagian bawah kartu -->
+        <span class="pointer-events-none absolute inset-x-4 sm:inset-x-8 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-portal-sky to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-300"></span>
+        <!-- Glow neon di bagian bawah kartu saat hover -->
+        <span class="pointer-events-none absolute inset-x-4 sm:inset-x-6 -bottom-4 h-10 rounded-full bg-gradient-to-r from-portal-blue to-portal-sky opacity-20 blur-xl group-hover:opacity-70 transition-opacity duration-300"></span>
+
+        <!-- Ikon panah pojok kanan atas muncul saat hover -->
+        <span class="hidden sm:block absolute top-4 right-4 text-portal-sky opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+          </svg>
+        </span>
+
+        <!-- Wadah Ikon Landscape -->
+        <div class="w-full h-14 sm:h-20 rounded-lg sm:rounded-xl bg-portal-bg/90 border border-portal-border group-hover:bg-portal-blueSoft/60 group-hover:border-portal-sky/60 flex items-center justify-center px-2 sm:px-4 transition-colors">
+          <svg class="logo-svg w-6 h-6 sm:w-9 sm:h-9 text-slate-300 group-hover:text-portal-sky" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+        </div>
+
+        <h2 class="text-xs sm:text-base font-semibold text-portal-text group-hover:text-portal-sky transition-colors truncate w-full">
+          Dashboard
+        </h2>
+      </a>
+
+      <!-- Kartu Logo 2 (Landscape) -->
+      <a
+        href="https://example.com/operasional"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-name="Sistem Operasional"
+        class="logo-card group relative flex flex-col items-center justify-center gap-2.5 sm:gap-4 p-3 sm:p-6 rounded-xl sm:rounded-2xl bg-portal-card/90 backdrop-blur-sm border-[1.5px] border-portal-sky/25 hover:border-portal-sky hover:bg-portal-cardHover text-center focus:outline-none focus:ring-2 focus:ring-portal-sky/60 overflow-hidden"
+      >
+        <span class="pointer-events-none absolute inset-x-4 sm:inset-x-8 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-portal-sky to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-300"></span>
+        <span class="pointer-events-none absolute inset-x-4 sm:inset-x-6 -bottom-4 h-10 rounded-full bg-gradient-to-r from-portal-blue to-portal-sky opacity-20 blur-xl group-hover:opacity-70 transition-opacity duration-300"></span>
+
+        <span class="hidden sm:block absolute top-4 right-4 text-portal-sky opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+          </svg>
+        </span>
+
+        <div class="w-full h-14 sm:h-20 rounded-lg sm:rounded-xl bg-portal-bg/90 border border-portal-border group-hover:bg-portal-blueSoft/60 group-hover:border-portal-sky/60 flex items-center justify-center px-2 sm:px-4 transition-colors">
+          <svg class="logo-svg w-6 h-6 sm:w-9 sm:h-9 text-slate-300 group-hover:text-portal-sky" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+          </svg>
+        </div>
+
+        <h2 class="text-xs sm:text-base font-semibold text-portal-text group-hover:text-portal-sky transition-colors truncate w-full">
+          Operasional
+        </h2>
+      </a>
+
+      <!-- Kartu Logo 3 (Landscape) -->
+      <a
+        href="https://example.com/dokumen"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-name="Pusat Dokumen"
+        class="logo-card group relative flex flex-col items-center justify-center gap-2.5 sm:gap-4 p-3 sm:p-6 rounded-xl sm:rounded-2xl bg-portal-card/90 backdrop-blur-sm border-[1.5px] border-portal-sky/25 hover:border-portal-sky hover:bg-portal-cardHover text-center focus:outline-none focus:ring-2 focus:ring-portal-sky/60 overflow-hidden"
+      >
+        <span class="pointer-events-none absolute inset-x-4 sm:inset-x-8 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-portal-sky to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-300"></span>
+        <span class="pointer-events-none absolute inset-x-4 sm:inset-x-6 -bottom-4 h-10 rounded-full bg-gradient-to-r from-portal-blue to-portal-sky opacity-20 blur-xl group-hover:opacity-70 transition-opacity duration-300"></span>
+
+        <span class="hidden sm:block absolute top-4 right-4 text-portal-sky opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+          </svg>
+        </span>
+
+        <div class="w-full h-14 sm:h-20 rounded-lg sm:rounded-xl bg-portal-bg/90 border border-portal-border group-hover:bg-portal-blueSoft/60 group-hover:border-portal-sky/60 flex items-center justify-center px-2 sm:px-4 transition-colors">
+          <svg class="logo-svg w-6 h-6 sm:w-9 sm:h-9 text-slate-300 group-hover:text-portal-sky" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M9 13h6M9 17h4" />
+          </svg>
+        </div>
+
+        <h2 class="text-xs sm:text-base font-semibold text-portal-text group-hover:text-portal-sky transition-colors truncate w-full">
+          Dokumen
+        </h2>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 w-full max-w-6xl mx-auto px-6 py-8 border-t border-portal-border/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-portal-muted">
+    <p>&copy; <span id="year"></span> Portal Terpadu. Semua hak dilindungi.</p>
+    <div class="flex items-center gap-5">
+      <a href="#bantuan" class="hover:text-portal-sky transition-colors">Pusat Bantuan</a>
+      <a href="#privasi" class="hover:text-portal-sky transition-colors">Privasi</a>
+      <a href="#status" class="inline-flex items-center gap-1.5 hover:text-portal-sky transition-colors">
+        <span class="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-portal-blue to-portal-sky neon-dot"></span>
+        Sistem Normal
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast Notifikasi Interaktif -->
+  <div
+    id="toast"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-portal-card border border-portal-border text-portal-text text-xs font-medium shadow-lg flex items-center gap-2 z-50"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="w-2 h-2 rounded-full bg-portal-sky"></span>
+    <span id="toast-text">Membuka layanan...</span>
+  </div>
+
+  <script>
+    // Set tahun berjalan secara otomatis
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Feedback notifikasi halus saat kartu logo diklik
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toast-text');
+    let toastTimer;
+
+    document.querySelectorAll('.logo-card').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        const name = card.getAttribute('data-name') || 'Layanan';
+        toastText.textContent = `Membuka ${name}...`;
+        toast.classList.remove('hidden', 'toast-enter');
+        // Memicu ulang animasi
+        void toast.offsetWidth;
+        toast.classList.add('toast-enter');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2200);
+      });
+    });
+  </script>
+</body>
+</html>
