@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,11 +7,11 @@
   <title>Portal Minimalis</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Inter & Space Grotesk (untuk teks PHARMACIST pada logo 3) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap"
     rel="stylesheet"
   />
   <script>
@@ -137,6 +137,347 @@
     .toast-enter {
       animation: slideUpFade 0.25s ease forwards;
     }
+
+    /* ===== UKURAN & LABEL TERPADU UNTUK SEMUA LOGO PORTAL (PATOKAN LOGO 2: LANDSCAPE 8:3) ===== */
+    :root {
+      --ros-logo-max-w: 256px;
+      --ros-logo-ratio: 8 / 3;
+      --ros-logo-gap: 10px;
+      --ros-logo-pad-y: 12px;
+      --ros-logo-pad-x: 10px;
+    }
+
+    /* ===== STYLE PORTAL ICON: LOG PASIEN - ROS ===== */
+    .ros-lp-portal-wrap,
+    .ros-portal-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: calc(var(--ros-logo-max-w) + var(--ros-logo-pad-x) * 2);
+      padding: 0;
+      margin: 0;
+    }
+
+    .ros-lp-portal-link,
+    .ros-portal-item-link {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--ros-logo-gap);
+      width: 100%;
+      padding: var(--ros-logo-pad-y) var(--ros-logo-pad-x);
+      box-sizing: border-box;
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .ros-lp-portal-link:focus-visible {
+      outline: 2px solid #EF4444;
+      outline-offset: 6px;
+      border-radius: 14px;
+    }
+
+    .ros-lp-logo-stage,
+    .ros-portal-logo-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      aspect-ratio: var(--ros-logo-ratio);
+      overflow: visible;
+    }
+
+    .ros-lp-logo-svg {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+      filter: drop-shadow(0 5px 12px rgba(4, 9, 26, 0.55));
+      transition: opacity 0.36s ease, transform 0.36s ease;
+      will-change: opacity, transform;
+    }
+
+    .ros-lp-dissolve-canvas {
+      position: absolute;
+      left: -46px;
+      top: -42px;
+      width: calc(100% + 92px);
+      height: calc(100% + 84px);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Replikasi tipografi label "Log Pasien" untuk semua logo */
+    .ros-lp-portal-label,
+    .ros-portal-label {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: 100%;
+      text-align: center;
+      white-space: nowrap;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      -webkit-text-stroke: 0.35px rgba(127, 29, 29, 0.85);
+      text-shadow: 0 2px 6px rgba(4, 9, 26, 0.72);
+      transition: opacity 0.32s ease, transform 0.32s ease, text-shadow 0.32s ease;
+    }
+
+    .ros-portal-label-pink {
+      -webkit-text-stroke: 0.35px rgba(131, 24, 67, 0.85);
+    }
+
+    .ros-portal-label-orange {
+      -webkit-text-stroke: 0.35px rgba(124, 45, 18, 0.85);
+    }
+
+    .ros-lp-portal-link.is-dissolving .ros-lp-portal-label {
+      text-shadow: 0 0 12px rgba(239, 68, 68, 0.9), 0 0 22px rgba(254, 226, 226, 0.65);
+      transform: translateY(1px);
+      opacity: 0.92;
+    }
+
+    a.ros-portal-icon:hover .ros-portal-label-pink,
+    a.ros-portal-icon:focus-visible .ros-portal-label-pink {
+      text-shadow: 0 0 12px rgba(255, 79, 163, 0.9), 0 0 22px rgba(255, 209, 232, 0.65);
+      transform: translateY(1px);
+      opacity: 0.95;
+    }
+
+    .ros-portal-icon-link:hover .ros-portal-label-orange,
+    .ros-portal-icon-link:focus-visible .ros-portal-label-orange {
+      text-shadow: 0 0 12px rgba(239, 90, 49, 0.92), 0 0 22px rgba(255, 138, 99, 0.65);
+      transform: translateY(1px);
+      opacity: 0.95;
+    }
+
+    .ros-lp-portal-link:active .ros-lp-logo-stage {
+      transform: scale(0.95);
+      transition: transform 0.1s ease;
+    }
+
+    /* Overlay fullscreen background sesuai tema logo saat diklik */
+    #rosLpTransitionOverlay {
+      --ros-lp-ox: 50%;
+      --ros-lp-oy: 50%;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at var(--ros-lp-ox) var(--ros-lp-oy),
+        #FFFFFF 0%,
+        #FEE2E2 18%,
+        #EF4444 46%,
+        #DC2626 72%,
+        #7F1D1D 100%
+      );
+      clip-path: circle(0% at var(--ros-lp-ox) var(--ros-lp-oy));
+      -webkit-clip-path: circle(0% at var(--ros-lp-ox) var(--ros-lp-oy));
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+        -webkit-clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease,
+        visibility 0s linear 0.62s;
+    }
+
+    #rosLpTransitionOverlay::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.42) 0%,
+        rgba(255, 255, 255, 0.08) 38%,
+        rgba(127, 29, 29, 0.22) 100%
+      );
+      pointer-events: none;
+    }
+
+    #rosLpTransitionOverlay.is-active {
+      pointer-events: auto;
+      opacity: 1;
+      visibility: visible;
+      clip-path: circle(155% at var(--ros-lp-ox) var(--ros-lp-oy));
+      -webkit-clip-path: circle(155% at var(--ros-lp-ox) var(--ros-lp-oy));
+      transition:
+        clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+        -webkit-clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.16s ease,
+        visibility 0s linear 0s;
+    }
+
+    .ros-lp-overlay-logo {
+      position: relative;
+      z-index: 2;
+      width: min(72vw, 290px);
+      height: auto;
+      filter: drop-shadow(0 10px 26px rgba(127, 29, 29, 0.55));
+      transform: scale(0.84);
+      opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, opacity 0.32s ease 0.12s;
+    }
+
+    .ros-lp-overlay-label {
+      position: relative;
+      z-index: 2;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-shadow: 0 3px 12px rgba(127, 29, 29, 0.68);
+      transform: translateY(8px);
+      opacity: 0;
+      transition: transform 0.44s ease 0.2s, opacity 0.32s ease 0.2s;
+    }
+
+    #rosLpTransitionOverlay.is-active .ros-lp-overlay-logo {
+      transform: scale(1.03);
+      opacity: 1;
+    }
+
+    #rosLpTransitionOverlay.is-active .ros-lp-overlay-label {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Penyesuaian proporsional pada layar mobile agar 3 logo tetap sejajar landscape */
+    @media (max-width: 639px) {
+      :root {
+        --ros-logo-gap: 6px;
+        --ros-logo-pad-y: 8px;
+        --ros-logo-pad-x: 4px;
+      }
+
+      .ros-lp-portal-label,
+      .ros-portal-label {
+        font-size: clamp(7px, 2vw, 9.5px);
+        letter-spacing: 0.03em;
+      }
+
+      .ros-lp-portal-link:focus-visible,
+      a.ros-portal-icon:focus-visible,
+      .ros-portal-icon-link:focus-visible {
+        outline-offset: 3px;
+      }
+    }
+
+    /* Penyesuaian proporsional pada layar tablet sempit 3 kolom agar label tidak terpotong */
+    @media (min-width: 640px) and (max-width: 859px) {
+      .ros-lp-portal-label,
+      .ros-portal-label {
+        font-size: 10px;
+        letter-spacing: 0.07em;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ros-lp-logo-svg,
+      .ros-lp-portal-label,
+      .ros-portal-label,
+      #rosLpTransitionOverlay,
+      .ros-lp-overlay-logo,
+      .ros-lp-overlay-label {
+        transition-duration: 0.08s !important;
+      }
+    }
+  </style>
+
+  <!-- ===== STYLE PORTAL ICON: ROS PHARMACIST (3D Neon Coral-Orange) ===== -->
+  <style id="ros-portal-logo-style">
+    /* Animasi pendar neon redup-terang yang terus berjalan */
+    @keyframes rosPortalNeonPulse {
+      0%, 100% {
+        filter:
+          drop-shadow(0 0 6px rgba(239, 90, 49, 0.42))
+          drop-shadow(0 0 14px rgba(239, 90, 49, 0.22));
+        transform: translateY(0px) scale(1);
+      }
+      50% {
+        filter:
+          drop-shadow(0 0 12px rgba(239, 90, 49, 0.85))
+          drop-shadow(0 0 26px rgba(239, 90, 49, 0.48));
+        transform: translateY(-1px) scale(1.012);
+      }
+    }
+
+    .ros-portal-icon-link {
+      border-radius: 22px;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .ros-portal-icon-link:focus-visible {
+      outline: 2px solid #EF5A31;
+      outline-offset: 6px;
+      border-radius: 14px;
+    }
+
+    /* Animasi neon diterapkan pada wadah logo agar label tetap tajam & seragam */
+    .ros-portal-icon-link .ros-portal-logo-stage {
+      border-radius: 22px;
+      animation: rosPortalNeonPulse 2.8s ease-in-out infinite;
+      transition: transform 0.22s ease, filter 0.22s ease;
+    }
+
+    .ros-portal-icon-svg {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: 100%;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Saat kursor berada di atas logo: pendar menyala lebih terang sesuai tema #EF5A31 */
+    .ros-portal-icon-link:hover .ros-portal-logo-stage,
+    .ros-portal-icon-link:focus-visible .ros-portal-logo-stage {
+      animation-play-state: paused;
+      transform: translateY(-3px) scale(1.045);
+      filter:
+        drop-shadow(0 0 12px rgba(255, 138, 99, 0.98))
+        drop-shadow(0 0 26px rgba(239, 90, 49, 0.92))
+        drop-shadow(0 0 46px rgba(239, 90, 49, 0.65));
+    }
+
+    .ros-portal-icon-link:active .ros-portal-logo-stage {
+      transform: translateY(0px) scale(0.96);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ros-portal-icon-link .ros-portal-logo-stage {
+        animation: none;
+        filter: drop-shadow(0 0 10px rgba(239, 90, 49, 0.6));
+      }
+    }
   </style>
 </head>
 <body class="relative bg-portal-bg text-portal-text min-h-screen flex flex-col justify-between antialiased overflow-x-hidden selection:bg-portal-blue/15 selection:text-portal-blue">
@@ -149,12 +490,6 @@
 
   <!-- Header -->
   <header class="relative z-10 w-full max-w-6xl mx-auto px-6 pt-14 pb-8 sm:pt-20 sm:pb-12 text-center">
-    <!-- Badge Status Minimalis -->
-    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-portal-card/90 border border-portal-sky/30 text-xs font-medium text-portal-muted mb-6 shadow-[0_0_16px_rgba(56,189,248,0.18)]">
-      <span class="w-2 h-2 rounded-full bg-gradient-to-r from-portal-blue to-portal-sky neon-dot"></span>
-      <span>Single Sign-On &middot; Akses Terpadu</span>
-    </div>
-
     <div class="flex flex-col items-center justify-center">
       <h1 class="text-lg sm:text-xl font-medium tracking-wide text-portal-muted mb-2">
         Welcome to
@@ -226,743 +561,610 @@
       Pilih salah satu layanan di bawah ini untuk langsung masuk ke ruang kerja Anda.
     </p>
   </header>
+  <!-- Main Content: Grid 3 Logo Sejajar Landscape (Web & Mobile) -->
+  <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-2 sm:px-6 pb-16 flex items-center justify-center">
+    <div class="w-full grid grid-cols-3 gap-2 sm:gap-5 lg:gap-8 items-start justify-items-center">
 
-  <!-- Main Content: Grid Horizontal 3 Logo Landscape Interaktif -->
-  <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 pb-16 flex items-center justify-center">
-    <div class="w-full grid grid-cols-3 gap-2.5 sm:gap-6">
+      <!-- ===== LOGO 1: LOG PASIEN - ROS ===== -->
+      <div class="ros-lp-portal-wrap">
+        <a
+          id="rosLpPortalLink"
+          class="ros-lp-portal-link ros-portal-item-link"
+          href="https://rosmedikadigitaldata-crypto.github.io/LogPasienRosMedika/"
+          aria-label="Buka Webapp Log Pasien ROS"
+        >
+          <span class="ros-lp-logo-stage ros-portal-logo-stage" id="rosLpLogoStage">
+            <svg
+              id="rosLpLogoSvg"
+              class="ros-lp-logo-svg"
+              viewBox="0 0 360 90"
+              preserveAspectRatio="xMidYMid meet"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="rosLpFillGrad" x1="180" y1="6" x2="180" y2="84" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="52%" stop-color="#F8FAFC"/>
+                  <stop offset="84%" stop-color="#FEE2E2"/>
+                  <stop offset="100%" stop-color="#EF4444"/>
+                </linearGradient>
+                <linearGradient id="rosLpGlossGrad" x1="180" y1="6" x2="180" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+                  <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                </linearGradient>
+                <filter id="rosLpEmbossFilter" x="-10%" y="-15%" width="120%" height="135%">
+                  <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="blur"/>
+                  <feSpecularLighting in="blur" surfaceScale="3.2" specularConstant="0.85" specularExponent="26" lighting-color="#FFFFFF" result="specOut">
+                    <fePointLight x="140" y="-60" z="120"/>
+                  </feSpecularLighting>
+                  <feComposite in="specOut" in2="SourceAlpha" operator="in" result="specClipped"/>
+                  <feComposite in="SourceGraphic" in2="specClipped" operator="arithmetic" k1="0" k2="1" k3="0.65" k4="0"/>
+                </filter>
+                <filter id="rosLpDissolveFilter" x="-28%" y="-55%" width="156%" height="210%" filterUnits="objectBoundingBox">
+                  <feTurbulence
+                    id="rosLpTurbulence"
+                    type="fractalNoise"
+                    baseFrequency="0.042 0.068"
+                    numOctaves="3"
+                    seed="8"
+                    result="noise"
+                  />
+                  <feDisplacementMap
+                    id="rosLpDisplace"
+                    in="SourceGraphic"
+                    in2="noise"
+                    scale="0"
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                    result="displaced"
+                  />
+                </filter>
+                <clipPath id="rosLpGlyphClip">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M18 8H84C103 8 113 17 113 31.5C113 46 103 55 84 55H6V24.5L18 8ZM25 23.5V39.5H81C90 39.5 94 36.5 94 31.5C94 26.5 90 23.5 81 23.5H25ZM6 60.5H26V82H6V60.5ZM56 60.5H79L113 82H85L56 60.5ZM180 7.5C217 7.5 237 19.5 237 45C237 70.5 217 82.5 180 82.5C143 82.5 123 70.5 123 45C123 19.5 143 7.5 180 7.5ZM180 24C157 24 144 30.5 144 45C144 59.5 157 66 180 66C203 66 216 59.5 216 45C216 30.5 203 24 180 24ZM260 8H324C343 8 352 15.5 352 28.5H332C332 24.5 329 23 321 23H274C268 23 266 25.5 266 29.5C266 33.5 269 35.5 277 35.5H323C344 35.5 354 44.5 354 59C354 73.5 343 82 321 82H247L259 65.5H321C329 65.5 333 63 333 58.5C333 54 329 51.5 321 51.5H275C256 51.5 248 43 248 29V24L260 8Z"/>
+                </clipPath>
+              </defs>
 
-      <!-- Kartu Logo 1 (Landscape) -->
-      <!-- ===== PORTAL ICON: LOG PASIEN - ROS (Drop-in Standalone) ===== -->
-<style>
-  .ros-lp-portal-wrap {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    margin: 0;
-  }
+              <g id="rosLpDissolveGroup">
+                <g transform="translate(0, 3.2)" opacity="0.62">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M18 8H84C103 8 113 17 113 31.5C113 46 103 55 84 55H6V24.5L18 8ZM25 23.5V39.5H81C90 39.5 94 36.5 94 31.5C94 26.5 90 23.5 81 23.5H25ZM6 60.5H26V82H6V60.5ZM56 60.5H79L113 82H85L56 60.5ZM180 7.5C217 7.5 237 19.5 237 45C237 70.5 217 82.5 180 82.5C143 82.5 123 70.5 123 45C123 19.5 143 7.5 180 7.5ZM180 24C157 24 144 30.5 144 45C144 59.5 157 66 180 66C203 66 216 59.5 216 45C216 30.5 203 24 180 24ZM260 8H324C343 8 352 15.5 352 28.5H332C332 24.5 329 23 321 23H274C268 23 266 25.5 266 29.5C266 33.5 269 35.5 277 35.5H323C344 35.5 354 44.5 354 59C354 73.5 343 82 321 82H247L259 65.5H321C329 65.5 333 63 333 58.5C333 54 329 51.5 321 51.5H275C256 51.5 248 43 248 29V24L260 8Z" fill="#7F1D1D"/>
+                </g>
+                <g transform="translate(0, 1.3)" opacity="0.88">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M18 8H84C103 8 113 17 113 31.5C113 46 103 55 84 55H6V24.5L18 8ZM25 23.5V39.5H81C90 39.5 94 36.5 94 31.5C94 26.5 90 23.5 81 23.5H25ZM6 60.5H26V82H6V60.5ZM56 60.5H79L113 82H85L56 60.5ZM180 7.5C217 7.5 237 19.5 237 45C237 70.5 217 82.5 180 82.5C143 82.5 123 70.5 123 45C123 19.5 143 7.5 180 7.5ZM180 24C157 24 144 30.5 144 45C144 59.5 157 66 180 66C203 66 216 59.5 216 45C216 30.5 203 24 180 24ZM260 8H324C343 8 352 15.5 352 28.5H332C332 24.5 329 23 321 23H274C268 23 266 25.5 266 29.5C266 33.5 269 35.5 277 35.5H323C344 35.5 354 44.5 354 59C354 73.5 343 82 321 82H247L259 65.5H321C329 65.5 333 63 333 58.5C333 54 329 51.5 321 51.5H275C256 51.5 248 43 248 29V24L260 8Z" fill="#DC2626"/>
+                </g>
+                <g filter="url(#rosLpEmbossFilter)">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M18 8H84C103 8 113 17 113 31.5C113 46 103 55 84 55H6V24.5L18 8ZM25 23.5V39.5H81C90 39.5 94 36.5 94 31.5C94 26.5 90 23.5 81 23.5H25ZM6 60.5H26V82H6V60.5ZM56 60.5H79L113 82H85L56 60.5ZM180 7.5C217 7.5 237 19.5 237 45C237 70.5 217 82.5 180 82.5C143 82.5 123 70.5 123 45C123 19.5 143 7.5 180 7.5ZM180 24C157 24 144 30.5 144 45C144 59.5 157 66 180 66C203 66 216 59.5 216 45C216 30.5 203 24 180 24ZM260 8H324C343 8 352 15.5 352 28.5H332C332 24.5 329 23 321 23H274C268 23 266 25.5 266 29.5C266 33.5 269 35.5 277 35.5H323C344 35.5 354 44.5 354 59C354 73.5 343 82 321 82H247L259 65.5H321C329 65.5 333 63 333 58.5C333 54 329 51.5 321 51.5H275C256 51.5 248 43 248 29V24L260 8Z" fill="url(#rosLpFillGrad)" stroke="#DC2626" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke fill"/>
+                </g>
+                <g clip-path="url(#rosLpGlyphClip)">
+                  <ellipse cx="180" cy="18" rx="185" ry="27" fill="url(#rosLpGlossGrad)"/>
+                </g>
+              </g>
+            </svg>
 
-  .ros-lp-portal-link {
-    position: relative;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 14px 20px;
-    text-decoration: none;
-    background: transparent;
-    border: none;
-    outline: none;
-    cursor: pointer;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-  }
+            <canvas id="rosLpDissolveCanvas" class="ros-lp-dissolve-canvas" aria-hidden="true"></canvas>
+          </span>
 
-  .ros-lp-portal-link:focus-visible {
-    outline: 2px solid #EF4444;
-    outline-offset: 6px;
-    border-radius: 14px;
-  }
+          <span class="ros-lp-portal-label ros-portal-label">Log Pasien</span>
+        </a>
+      </div>
 
-  .ros-lp-logo-stage {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 196px;
-    height: 56px;
-    overflow: visible;
-  }
+      <!-- ===== LOGO 2: ABSENSI EVENT (Bubble Glossy Effect) ===== -->
+      <div class="ros-portal-wrap">
+        <a
+          class="ros-portal-icon ros-portal-item-link"
+          data-ros-portal-icon="true"
+          href="https://rosmedikadigitaldata-crypto.github.io/TroopersAttendanceList/"
+          data-logo-src=""
+          data-logo-alt="Buka Absensi Event ROS"
+          data-open-mode="self"
+          data-delay="780"
+          data-bubble-count="36"
+          data-auto-color="true"
+          data-theme-colors="#FFD1E8,#EC3A72,#FF4FA3,#DB2777,#F9A8D4,#FF80BF"
+          data-position="inline"
+          aria-label="Buka Absensi Event ROS"
+          title="Buka Absensi Event ROS"
+        >
+          <span class="ros-portal-logo-stage"></span>
+          <span class="ros-portal-label ros-portal-label-pink">Absensi Event</span>
+        </a>
+      </div>
 
-  .ros-lp-logo-svg {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 100%;
-    display: block;
-    overflow: visible;
-    filter: drop-shadow(0 5px 12px rgba(4, 9, 26, 0.55));
-    transition: opacity 0.36s ease, transform 0.36s ease;
-    will-change: opacity, transform;
-  }
+      <!-- ===== LOGO 3: UNDER DEVELOPMENT (ROS PHARMACIST 3D Neon Coral-Orange) ===== -->
+      <div class="ros-portal-wrap">
+        <a
+          id="ros-portal-icon-link"
+          href="https://rosmedikadigitaldata-crypto.github.io/PharmacistLog/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ros-portal-icon-link ros-portal-item-link"
+          aria-label="Buka Webapp ROS Pharmacist - Under development"
+          title="ROS Pharmacist (Under development)"
+        >
+          <span class="ros-portal-logo-stage">
+            <svg
+              class="ros-portal-icon-svg"
+              viewBox="0 0 390 180"
+              preserveAspectRatio="xMidYMid meet"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <defs>
+                <g id="ros3d-glyphs-portal">
+                  <path d="M 55 68 V 29 H 77 C 87 29 91 33 91 39.5 C 91 46 87 50 77 50 H 55 M 73 50 C 82 50 88 53 89.5 60 L 90.5 68" stroke-linecap="square" stroke-linejoin="round"></path>
+                  <path d="M 115 41 C 115 32 122 29 135 29 C 148 29 155 32 155 41 V 57 C 155 66 148 69 135 69 C 122 69 115 66 115 57 Z" stroke-linejoin="round"></path>
+                  <path d="M 214 37 V 35 C 214 31 207 29 197 29 C 185 29 179 32 179 39 C 179 45 184 48 197 49 C 210 50 216 53 216 59 C 216 66 209 69 197 69 C 185 69 179 66 179 61 V 59" stroke-linecap="square" stroke-linejoin="round"></path>
+                </g>
+              </defs>
+              <!-- Outer Frame Solid 3D Black Extrusion -->
+              <rect x="8" y="16" width="358" height="156" rx="28" fill="#111111"></rect>
+              <rect x="9" y="15" width="358" height="156" rx="28" fill="#111111"></rect>
+              <rect x="10" y="14" width="358" height="156" rx="28" fill="#111111"></rect>
+              <rect x="11" y="13" width="358" height="156" rx="28" fill="#111111"></rect>
+              <rect x="12" y="12" width="358" height="156" rx="28" fill="#111111"></rect>
+              <rect x="13" y="11" width="358" height="156" rx="28" fill="#111111"></rect>
+              <rect x="14" y="10" width="358" height="156" rx="28" fill="#111111"></rect>
+              <rect x="15" y="9" width="358" height="156" rx="28" fill="#111111"></rect>
+              <!-- Coral-Orange Frame Border -->
+              <rect x="16" y="8" width="358" height="156" rx="28" fill="#EF5A31" stroke="#111111" stroke-width="4"></rect>
+              <!-- Inner Cream Canvas -->
+              <rect x="27" y="19" width="336" height="134" rx="19" fill="#FDF8EA" stroke="#111111" stroke-width="3"></rect>
+              <!-- Main Extruded "ROS" Display Title -->
+              <g transform="translate(11, 24) scale(1.36, 1.03)">
+                <use href="#ros3d-glyphs-portal" transform="translate(-7, 6)" stroke="#CCC5B2" stroke-width="13.5"></use>
+                <use href="#ros3d-glyphs-portal" transform="translate(-5, 5)" stroke="#111111" stroke-width="13.5"></use>
+                <use href="#ros3d-glyphs-portal" transform="translate(-4, 4)" stroke="#111111" stroke-width="13.5"></use>
+                <use href="#ros3d-glyphs-portal" transform="translate(-3, 3)" stroke="#111111" stroke-width="13.5"></use>
+                <use href="#ros3d-glyphs-portal" transform="translate(-2, 2)" stroke="#111111" stroke-width="13.5"></use>
+                <use href="#ros3d-glyphs-portal" transform="translate(-1, 1)" stroke="#111111" stroke-width="13.5"></use>
+                <use href="#ros3d-glyphs-portal" stroke="#111111" stroke-width="13.5"></use>
+                <use href="#ros3d-glyphs-portal" stroke="#FDF8EA" stroke-width="9.4"></use>
+                <use href="#ros3d-glyphs-portal" stroke="#C9981B" stroke-width="5.2"></use>
+              </g>
+              <!-- Centered "PHARMACIST" 3D Outlined Title -->
+              <text x="193" y="140.5" text-anchor="middle" fill="#111111" stroke="#111111" stroke-width="3.6" stroke-linejoin="round" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="28" letter-spacing="3">PHARMACIST</text>
+              <text x="195" y="138.5" text-anchor="middle" fill="#EF5A31" stroke="#111111" stroke-width="3.6" stroke-linejoin="round" paint-order="stroke fill" font-family="'Space Grotesk', sans-serif" font-weight="800" font-size="28" letter-spacing="3">PHARMACIST</text>
+            </svg>
+          </span>
+          <span class="ros-portal-label ros-portal-label-orange">Under development</span>
+        </a>
+      </div>
 
-  .ros-lp-dissolve-canvas {
-    position: absolute;
-    left: -46px;
-    top: -42px;
-    width: calc(100% + 92px);
-    height: calc(100% + 84px);
-    z-index: 3;
-    pointer-events: none;
-  }
+    </div>
+  </main>
 
-  .ros-lp-portal-label {
-    position: relative;
-    z-index: 2;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: 13px;
-    font-weight: 900;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #FFFFFF;
-    -webkit-text-stroke: 0.35px rgba(127, 29, 29, 0.85);
-    text-shadow: 0 2px 6px rgba(4, 9, 26, 0.72);
-    transition: opacity 0.32s ease, transform 0.32s ease, text-shadow 0.32s ease;
-  }
+  <!-- Footer Minimalis -->
+  <footer class="relative z-10 w-full max-w-6xl mx-auto px-6 py-6 text-center text-xs text-portal-muted/80">
+    &copy; <span id="year"></span> ROS Portal. All rights reserved.
+  </footer>
 
-  .ros-lp-portal-link.is-dissolving .ros-lp-portal-label {
-    text-shadow: 0 0 12px rgba(239, 68, 68, 0.9), 0 0 22px rgba(254, 226, 226, 0.65);
-    transform: translateY(1px);
-    opacity: 0.92;
-  }
+  <!-- Overlay Transisi Fullscreen Logo 1 (Log Pasien) -->
+  <div id="rosLpTransitionOverlay" aria-hidden="true">
+    <svg class="ros-lp-overlay-logo" viewBox="0 0 360 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="rosLpOverlayGrad" x1="180" y1="6" x2="180" y2="84" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="56%" stop-color="#F8FAFC"/>
+          <stop offset="86%" stop-color="#FEE2E2"/>
+          <stop offset="100%" stop-color="#EF4444"/>
+        </linearGradient>
+      </defs>
+      <g transform="translate(0, 3.2)" opacity="0.62">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M18 8H84C103 8 113 17 113 31.5C113 46 103 55 84 55H6V24.5L18 8ZM25 23.5V39.5H81C90 39.5 94 36.5 94 31.5C94 26.5 90 23.5 81 23.5H25ZM6 60.5H26V82H6V60.5ZM56 60.5H79L113 82H85L56 60.5ZM180 7.5C217 7.5 237 19.5 237 45C237 70.5 217 82.5 180 82.5C143 82.5 123 70.5 123 45C123 19.5 143 7.5 180 7.5ZM180 24C157 24 144 30.5 144 45C144 59.5 157 66 180 66C203 66 216 59.5 216 45C216 30.5 203 24 180 24ZM260 8H324C343 8 352 15.5 352 28.5H332C332 24.5 329 23 321 23H274C268 23 266 25.5 266 29.5C266 33.5 269 35.5 277 35.5H323C344 35.5 354 44.5 354 59C354 73.5 343 82 321 82H247L259 65.5H321C329 65.5 333 63 333 58.5C333 54 329 51.5 321 51.5H275C256 51.5 248 43 248 29V24L260 8Z" fill="#7F1D1D"/>
+      </g>
+      <g transform="translate(0, 1.3)" opacity="0.9">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M18 8H84C103 8 113 17 113 31.5C113 46 103 55 84 55H6V24.5L18 8ZM25 23.5V39.5H81C90 39.5 94 36.5 94 31.5C94 26.5 90 23.5 81 23.5H25ZM6 60.5H26V82H6V60.5ZM56 60.5H79L113 82H85L56 60.5ZM180 7.5C217 7.5 237 19.5 237 45C237 70.5 217 82.5 180 82.5C143 82.5 123 70.5 123 45C123 19.5 143 7.5 180 7.5ZM180 24C157 24 144 30.5 144 45C144 59.5 157 66 180 66C203 66 216 59.5 216 45C216 30.5 203 24 180 24ZM260 8H324C343 8 352 15.5 352 28.5H332C332 24.5 329 23 321 23H274C268 23 266 25.5 266 29.5C266 33.5 269 35.5 277 35.5H323C344 35.5 354 44.5 354 59C354 73.5 343 82 321 82H247L259 65.5H321C329 65.5 333 63 333 58.5C333 54 329 51.5 321 51.5H275C256 51.5 248 43 248 29V24L260 8Z" fill="#DC2626"/>
+      </g>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M18 8H84C103 8 113 17 113 31.5C113 46 103 55 84 55H6V24.5L18 8ZM25 23.5V39.5H81C90 39.5 94 36.5 94 31.5C94 26.5 90 23.5 81 23.5H25ZM6 60.5H26V82H6V60.5ZM56 60.5H79L113 82H85L56 60.5ZM180 7.5C217 7.5 237 19.5 237 45C237 70.5 217 82.5 180 82.5C143 82.5 123 70.5 123 45C123 19.5 143 7.5 180 7.5ZM180 24C157 24 144 30.5 144 45C144 59.5 157 66 180 66C203 66 216 59.5 216 45C216 30.5 203 24 180 24ZM260 8H324C343 8 352 15.5 352 28.5H332C332 24.5 329 23 321 23H274C268 23 266 25.5 266 29.5C266 33.5 269 35.5 277 35.5H323C344 35.5 354 44.5 354 59C354 73.5 343 82 321 82H247L259 65.5H321C329 65.5 333 63 333 58.5C333 54 329 51.5 321 51.5H275C256 51.5 248 43 248 29V24L260 8Z" fill="url(#rosLpOverlayGrad)" stroke="#DC2626" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke fill"/>
+    </svg>
+    <span class="ros-lp-overlay-label">Log Pasien</span>
+  </div>
 
-  .ros-lp-portal-link:active .ros-lp-logo-stage {
-    transform: scale(0.95);
-    transition: transform 0.1s ease;
-  }
-
-  /* Overlay fullscreen background sesuai tema logo saat diklik */
-  #rosLpTransitionOverlay {
-    --ros-lp-ox: 50%;
-    --ros-lp-oy: 50%;
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    pointer-events: none;
-    background: radial-gradient(
-      circle at var(--ros-lp-ox) var(--ros-lp-oy),
-      #FFFFFF 0%,
-      #FEE2E2 18%,
-      #EF4444 46%,
-      #DC2626 72%,
-      #7F1D1D 100%
-    );
-    clip-path: circle(0% at var(--ros-lp-ox) var(--ros-lp-oy));
-    -webkit-clip-path: circle(0% at var(--ros-lp-ox) var(--ros-lp-oy));
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-      -webkit-clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.24s ease,
-      visibility 0s linear 0.62s;
-  }
-
-  #rosLpTransitionOverlay::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.42) 0%,
-      rgba(255, 255, 255, 0.08) 38%,
-      rgba(127, 29, 29, 0.22) 100%
-    );
-    pointer-events: none;
-  }
-
-  #rosLpTransitionOverlay.is-active {
-    pointer-events: auto;
-    opacity: 1;
-    visibility: visible;
-    clip-path: circle(155% at var(--ros-lp-ox) var(--ros-lp-oy));
-    -webkit-clip-path: circle(155% at var(--ros-lp-ox) var(--ros-lp-oy));
-    transition:
-      clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-      -webkit-clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.16s ease,
-      visibility 0s linear 0s;
-  }
-
-  .ros-lp-overlay-logo {
-    position: relative;
-    z-index: 2;
-    width: min(72vw, 290px);
-    height: auto;
-    filter: drop-shadow(0 10px 26px rgba(127, 29, 29, 0.55));
-    transform: scale(0.84);
-    opacity: 0;
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, opacity 0.32s ease 0.12s;
-  }
-
-  .ros-lp-overlay-label {
-    position: relative;
-    z-index: 2;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: 16px;
-    font-weight: 900;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: #FFFFFF;
-    text-shadow: 0 3px 12px rgba(127, 29, 29, 0.68);
-    transform: translateY(8px);
-    opacity: 0;
-    transition: transform 0.44s ease 0.2s, opacity 0.32s ease 0.2s;
-  }
-
-  #rosLpTransitionOverlay.is-active .ros-lp-overlay-logo {
-    transform: scale(1.03);
-    opacity: 1;
-  }
-
-  #rosLpTransitionOverlay.is-active .ros-lp-overlay-label {
-    transform: translateY(0);
-    opacity: 1;
-  }
-
-  @media (max-width: 480px) {
-    .ros-lp-logo-stage {
-      width: 158px;
-      height: 46px;
-    }
-    .ros-lp-portal-label {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .ros-lp-logo-svg,
-    .ros-lp-portal-label,
-    #rosLpTransitionOverlay,
-    .ros-lp-overlay-logo,
-    .ros-lp-overlay-label {
-      transition-duration: 0.08s !important;
-    }
-  }
-</style>
-
-<div class="ros-lp-portal-wrap">
-  <a
-    id="rosLpPortalLink"
-    class="ros-lp-portal-link"
-    href="https://teamros08.github.io/Ros/"
-    aria-label="Buka Webapp Log Pasien ROS"
+  <!-- Toast Notifikasi Interaktif -->
+  <div
+    id="toast"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-portal-card border border-portal-border text-portal-text text-xs font-medium shadow-lg flex items-center gap-2 z-50"
+    role="status"
+    aria-live="polite"
   >
-    <span class="ros-lp-logo-stage" id="rosLpLogoStage">
-      <svg
-        id="rosLpLogoSvg"
-        class="ros-lp-logo-svg"
-        viewBox="0 0 360 90"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="rosLpFillGrad" x1="180" y1="6" x2="180" y2="84" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="52%" stop-color="#F8FAFC"/>
-            <stop offset="84%" stop-color="#FEE2E2"/>
-            <stop offset="100%" stop-color="#EF4444"/>
-          </linearGradient>
-          <linearGradient id="rosLpGlossGrad" x1="180" y1="6" x2="180" y2="48" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
-            <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.25"/>
-            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-          </linearGradient>
-          <filter id="rosLpEmbossFilter" x="-10%" y="-15%" width="120%" height="135%">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="blur"/>
-            <feSpecularLighting in="blur" surfaceScale="3.2" specularConstant="0.85" specularExponent="26" lighting-color="#FFFFFF" result="specOut">
-              <fePointLight x="140" y="-60" z="120"/>
-            </feSpecularLighting>
-            <feComposite in="specOut" in2="SourceAlpha" operator="in" result="specClipped"/>
-            <feComposite in="SourceGraphic" in2="specClipped" operator="arithmetic" k1="0" k2="1" k3="0.65" k4="0"/>
-          </filter>
-          <filter id="rosLpDissolveFilter" x="-28%" y="-55%" width="156%" height="210%" filterUnits="objectBoundingBox">
-            <feTurbulence
-              id="rosLpTurbulence"
-              type="fractalNoise"
-              baseFrequency="0.042 0.068"
-              numOctaves="3"
-              seed="8"
-              result="noise"
-            />
-            <feDisplacementMap
-              id="rosLpDisplace"
-              in="SourceGraphic"
-              in2="noise"
-              scale="0"
-              xChannelSelector="R"
-              yChannelSelector="G"
-              result="displaced"
-            />
-          </filter>
-          <clipPath id="rosLpGlyphClip">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M18 8H84C103 8 113 17 113 31.5C113 46 103 55 84 55H6V24.5L18 8ZM25 23.5V39.5H81C90 39.5 94 36.5 94 31.5C94 26.5 90 23.5 81 23.5H25ZM6 60.5H26V82H6V60.5ZM56 60.5H79L113 82H85L56 60.5ZM180 7.5C217 7.5 237 19.5 237 45C237 70.5 217 82.5 180 82.5C143 82.5 123 70.5 123 45C123 19.5 143 7.5 180 7.5ZM180 24C157 24 144 30.5 144 45C144 59.5 157 66 180 66C203 66 216 59.5 216 45C216 30.5 203 24 180 24ZM260 8H324C343 8 352 15.5 352 28.5H332C332 24.5 329 23 321 23H274C268 23 266 25.5 266 29.5C266 33.5 269 35.5 277 35.5H323C344 35.5 354 44.5 354 59C354 73.5 343 82 321 82H247L259 65.5H321C329 65.5 333 63 333 58.5C333 54 329 51.5 321 51.5H275C256 51.5 248 43 248 29V24L260 8Z"/>
-          </clipPath>
-        </defs>
+    <span class="w-2 h-2 rounded-full bg-portal-sky"></span>
+    <span id="toast-text">Membuka layanan...</span>
+  </div>
 
-        <g id="rosLpDissolveGroup">
-          <g transform="translate(0, 3.2)" opacity="0.62">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M18 8H84C103 8 113 17 113 31.5C113 46 103 55 84 55H6V24.5L18 8ZM25 23.5V39.5H81C90 39.5 94 36.5 94 31.5C94 26.5 90 23.5 81 23.5H25ZM6 60.5H26V82H6V60.5ZM56 60.5H79L113 82H85L56 60.5ZM180 7.5C217 7.5 237 19.5 237 45C237 70.5 217 82.5 180 82.5C143 82.5 123 70.5 123 45C123 19.5 143 7.5 180 7.5ZM180 24C157 24 144 30.5 144 45C144 59.5 157 66 180 66C203 66 216 59.5 216 45C216 30.5 203 24 180 24ZM260 8H324C343 8 352 15.5 352 28.5H332C332 24.5 329 23 321 23H274C268 23 266 25.5 266 29.5C266 33.5 269 35.5 277 35.5H323C344 35.5 354 44.5 354 59C354 73.5 343 82 321 82H247L259 65.5H321C329 65.5 333 63 333 58.5C333 54 329 51.5 321 51.5H275C256 51.5 248 43 248 29V24L260 8Z" fill="#7F1D1D"/>
-          </g>
-          <g transform="translate(0, 1.3)" opacity="0.88">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M18 8H84C103 8 113 17 113 31.5C113 46 103 55 84 55H6V24.5L18 8ZM25 23.5V39.5H81C90 39.5 94 36.5 94 31.5C94 26.5 90 23.5 81 23.5H25ZM6 60.5H26V82H6V60.5ZM56 60.5H79L113 82H85L56 60.5ZM180 7.5C217 7.5 237 19.5 237 45C237 70.5 217 82.5 180 82.5C143 82.5 123 70.5 123 45C123 19.5 143 7.5 180 7.5ZM180 24C157 24 144 30.5 144 45C144 59.5 157 66 180 66C203 66 216 59.5 216 45C216 30.5 203 24 180 24ZM260 8H324C343 8 352 15.5 352 28.5H332C332 24.5 329 23 321 23H274C268 23 266 25.5 266 29.5C266 33.5 269 35.5 277 35.5H323C344 35.5 354 44.5 354 59C354 73.5 343 82 321 82H247L259 65.5H321C329 65.5 333 63 333 58.5C333 54 329 51.5 321 51.5H275C256 51.5 248 43 248 29V24L260 8Z" fill="#DC2626"/>
-          </g>
-          <g filter="url(#rosLpEmbossFilter)">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M18 8H84C103 8 113 17 113 31.5C113 46 103 55 84 55H6V24.5L18 8ZM25 23.5V39.5H81C90 39.5 94 36.5 94 31.5C94 26.5 90 23.5 81 23.5H25ZM6 60.5H26V82H6V60.5ZM56 60.5H79L113 82H85L56 60.5ZM180 7.5C217 7.5 237 19.5 237 45C237 70.5 217 82.5 180 82.5C143 82.5 123 70.5 123 45C123 19.5 143 7.5 180 7.5ZM180 24C157 24 144 30.5 144 45C144 59.5 157 66 180 66C203 66 216 59.5 216 45C216 30.5 203 24 180 24ZM260 8H324C343 8 352 15.5 352 28.5H332C332 24.5 329 23 321 23H274C268 23 266 25.5 266 29.5C266 33.5 269 35.5 277 35.5H323C344 35.5 354 44.5 354 59C354 73.5 343 82 321 82H247L259 65.5H321C329 65.5 333 63 333 58.5C333 54 329 51.5 321 51.5H275C256 51.5 248 43 248 29V24L260 8Z" fill="url(#rosLpFillGrad)" stroke="#DC2626" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke fill"/>
-          </g>
-          <g clip-path="url(#rosLpGlyphClip)">
-            <ellipse cx="180" cy="18" rx="185" ry="27" fill="url(#rosLpGlossGrad)"/>
-          </g>
-        </g>
-      </svg>
+  <!-- SCRIPT 1: LOG PASIEN - ROS (Efek Dissolve & Overlay Fullscreen) -->
+  <script>
+    (function () {
+      const ROS_LP_PATH =
+        'M18 8H84C103 8 113 17 113 31.5C113 46 103 55 84 55H6V24.5L18 8ZM25 23.5V39.5H81C90 39.5 94 36.5 94 31.5C94 26.5 90 23.5 81 23.5H25ZM6 60.5H26V82H6V60.5ZM56 60.5H79L113 82H85L56 60.5ZM180 7.5C217 7.5 237 19.5 237 45C237 70.5 217 82.5 180 82.5C143 82.5 123 70.5 123 45C123 19.5 143 7.5 180 7.5ZM180 24C157 24 144 30.5 144 45C144 59.5 157 66 180 66C203 66 216 59.5 216 45C216 30.5 203 24 180 24ZM260 8H324C343 8 352 15.5 352 28.5H332C332 24.5 329 23 321 23H274C268 23 266 25.5 266 29.5C266 33.5 269 35.5 277 35.5H323C344 35.5 354 44.5 354 59C354 73.5 343 82 321 82H247L259 65.5H321C329 65.5 333 63 333 58.5C333 54 329 51.5 321 51.5H275C256 51.5 248 43 248 29V24L260 8Z';
+      const NAV_DELAY_MS = 680;
+      const OPEN_IN_NEW_TAB = false;
 
-      <canvas id="rosLpDissolveCanvas" class="ros-lp-dissolve-canvas" aria-hidden="true"></canvas>
-    </span>
+      function initRosLogPasienPortal() {
+        const link = document.getElementById('rosLpPortalLink');
+        const stage = document.getElementById('rosLpLogoStage');
+        const svg = document.getElementById('rosLpLogoSvg');
+        const group = document.getElementById('rosLpDissolveGroup');
+        const displaceEl = document.getElementById('rosLpDisplace');
+        const canvas = document.getElementById('rosLpDissolveCanvas');
+        const overlay = document.getElementById('rosLpTransitionOverlay');
+        if (!link || !stage || !svg || !group || !canvas || !overlay) return;
 
-    <span class="ros-lp-portal-label">Log Pasien</span>
-  </a>
-</div>
-
-<div id="rosLpTransitionOverlay" aria-hidden="true">
-  <svg class="ros-lp-overlay-logo" viewBox="0 0 360 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="rosLpOverlayGrad" x1="180" y1="6" x2="180" y2="84" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#FFFFFF"/>
-        <stop offset="56%" stop-color="#F8FAFC"/>
-        <stop offset="86%" stop-color="#FEE2E2"/>
-        <stop offset="100%" stop-color="#EF4444"/>
-      </linearGradient>
-    </defs>
-    <g transform="translate(0, 3.2)" opacity="0.62">
-      <path fill-rule="evenodd" clip-rule="evenodd" d="M18 8H84C103 8 113 17 113 31.5C113 46 103 55 84 55H6V24.5L18 8ZM25 23.5V39.5H81C90 39.5 94 36.5 94 31.5C94 26.5 90 23.5 81 23.5H25ZM6 60.5H26V82H6V60.5ZM56 60.5H79L113 82H85L56 60.5ZM180 7.5C217 7.5 237 19.5 237 45C237 70.5 217 82.5 180 82.5C143 82.5 123 70.5 123 45C123 19.5 143 7.5 180 7.5ZM180 24C157 24 144 30.5 144 45C144 59.5 157 66 180 66C203 66 216 59.5 216 45C216 30.5 203 24 180 24ZM260 8H324C343 8 352 15.5 352 28.5H332C332 24.5 329 23 321 23H274C268 23 266 25.5 266 29.5C266 33.5 269 35.5 277 35.5H323C344 35.5 354 44.5 354 59C354 73.5 343 82 321 82H247L259 65.5H321C329 65.5 333 63 333 58.5C333 54 329 51.5 321 51.5H275C256 51.5 248 43 248 29V24L260 8Z" fill="#7F1D1D"/>
-    </g>
-    <g transform="translate(0, 1.3)" opacity="0.9">
-      <path fill-rule="evenodd" clip-rule="evenodd" d="M18 8H84C103 8 113 17 113 31.5C113 46 103 55 84 55H6V24.5L18 8ZM25 23.5V39.5H81C90 39.5 94 36.5 94 31.5C94 26.5 90 23.5 81 23.5H25ZM6 60.5H26V82H6V60.5ZM56 60.5H79L113 82H85L56 60.5ZM180 7.5C217 7.5 237 19.5 237 45C237 70.5 217 82.5 180 82.5C143 82.5 123 70.5 123 45C123 19.5 143 7.5 180 7.5ZM180 24C157 24 144 30.5 144 45C144 59.5 157 66 180 66C203 66 216 59.5 216 45C216 30.5 203 24 180 24ZM260 8H324C343 8 352 15.5 352 28.5H332C332 24.5 329 23 321 23H274C268 23 266 25.5 266 29.5C266 33.5 269 35.5 277 35.5H323C344 35.5 354 44.5 354 59C354 73.5 343 82 321 82H247L259 65.5H321C329 65.5 333 63 333 58.5C333 54 329 51.5 321 51.5H275C256 51.5 248 43 248 29V24L260 8Z" fill="#DC2626"/>
-    </g>
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M18 8H84C103 8 113 17 113 31.5C113 46 103 55 84 55H6V24.5L18 8ZM25 23.5V39.5H81C90 39.5 94 36.5 94 31.5C94 26.5 90 23.5 81 23.5H25ZM6 60.5H26V82H6V60.5ZM56 60.5H79L113 82H85L56 60.5ZM180 7.5C217 7.5 237 19.5 237 45C237 70.5 217 82.5 180 82.5C143 82.5 123 70.5 123 45C123 19.5 143 7.5 180 7.5ZM180 24C157 24 144 30.5 144 45C144 59.5 157 66 180 66C203 66 216 59.5 216 45C216 30.5 203 24 180 24ZM260 8H324C343 8 352 15.5 352 28.5H332C332 24.5 329 23 321 23H274C268 23 266 25.5 266 29.5C266 33.5 269 35.5 277 35.5H323C344 35.5 354 44.5 354 59C354 73.5 343 82 321 82H247L259 65.5H321C329 65.5 333 63 333 58.5C333 54 329 51.5 321 51.5H275C256 51.5 248 43 248 29V24L260 8Z" fill="url(#rosLpOverlayGrad)" stroke="#DC2626" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke fill"/>
-  </svg>
-  <span class="ros-lp-overlay-label">Log Pasien</span>
-</div>
-
-<script>
-  (function () {
-    const ROS_LP_PATH =
-      'M18 8H84C103 8 113 17 113 31.5C113 46 103 55 84 55H6V24.5L18 8ZM25 23.5V39.5H81C90 39.5 94 36.5 94 31.5C94 26.5 90 23.5 81 23.5H25ZM6 60.5H26V82H6V60.5ZM56 60.5H79L113 82H85L56 60.5ZM180 7.5C217 7.5 237 19.5 237 45C237 70.5 217 82.5 180 82.5C143 82.5 123 70.5 123 45C123 19.5 143 7.5 180 7.5ZM180 24C157 24 144 30.5 144 45C144 59.5 157 66 180 66C203 66 216 59.5 216 45C216 30.5 203 24 180 24ZM260 8H324C343 8 352 15.5 352 28.5H332C332 24.5 329 23 321 23H274C268 23 266 25.5 266 29.5C266 33.5 269 35.5 277 35.5H323C344 35.5 354 44.5 354 59C354 73.5 343 82 321 82H247L259 65.5H321C329 65.5 333 63 333 58.5C333 54 329 51.5 321 51.5H275C256 51.5 248 43 248 29V24L260 8Z';
-    const NAV_DELAY_MS = 680;
-    const OPEN_IN_NEW_TAB = false;
-
-    function initRosLogPasienPortal() {
-      const link = document.getElementById('rosLpPortalLink');
-      const stage = document.getElementById('rosLpLogoStage');
-      const svg = document.getElementById('rosLpLogoSvg');
-      const group = document.getElementById('rosLpDissolveGroup');
-      const displaceEl = document.getElementById('rosLpDisplace');
-      const canvas = document.getElementById('rosLpDissolveCanvas');
-      const overlay = document.getElementById('rosLpTransitionOverlay');
-      if (!link || !stage || !svg || !group || !canvas || !overlay) return;
-
-      // Pindahkan overlay ke body agar aman dari overflow/transform parent portal
-      if (overlay.parentElement !== document.body) {
-        document.body.appendChild(overlay);
-      }
-
-      const ctx = canvas.getContext('2d');
-      const reduceMotion =
-        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      let cssW = 288;
-      let cssH = 140;
-      let padX = 46;
-      let padY = 42;
-      let seedPoints = [];
-      let particles = [];
-      let isHovering = false;
-      let isNavigating = false;
-      let navTimer = null;
-      let dissolve = 0; // 0 = solid, 1 = dissolve penuh
-      let rafId = null;
-
-      function pickColorByNormalizedY(ny) {
-        const r = Math.random();
-        if (ny < 0.42) {
-          return r < 0.65 ? '#FFFFFF' : '#F8FAFC';
+        if (overlay.parentElement !== document.body) {
+          document.body.appendChild(overlay);
         }
-        if (ny < 0.68) {
-          return r < 0.55 ? '#FEE2E2' : '#FFFFFF';
+
+        const ctx = canvas.getContext('2d');
+        const reduceMotion =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        let cssW = 288;
+        let cssH = 140;
+        let padX = 46;
+        let padY = 42;
+        let seedPoints = [];
+        let particles = [];
+        let isHovering = false;
+        let isNavigating = false;
+        let navTimer = null;
+        let dissolve = 0;
+        let rafId = null;
+
+        function pickColorByNormalizedY(ny) {
+          const r = Math.random();
+          if (ny < 0.42) return r < 0.65 ? '#FFFFFF' : '#F8FAFC';
+          if (ny < 0.68) return r < 0.55 ? '#FEE2E2' : '#FFFFFF';
+          if (ny < 0.86) return r < 0.62 ? '#EF4444' : '#FEE2E2';
+          return r < 0.68 ? '#DC2626' : '#7F1D1D';
         }
-        if (ny < 0.86) {
-          return r < 0.62 ? '#EF4444' : '#FEE2E2';
-        }
-        return r < 0.68 ? '#DC2626' : '#7F1D1D';
-      }
 
-      function buildSeedPoints() {
-        seedPoints = [];
-        try {
-          const sw = 180;
-          const sh = 45;
-          const off = document.createElement('canvas');
-          off.width = sw;
-          off.height = sh;
-          const octx = off.getContext('2d');
-          if (!octx) return;
+        function buildSeedPoints() {
+          seedPoints = [];
+          try {
+            const sw = 180;
+            const sh = 45;
+            const off = document.createElement('canvas');
+            off.width = sw;
+            off.height = sh;
+            const octx = off.getContext('2d');
+            if (!octx) return;
 
-          octx.scale(sw / 360, sh / 90);
-          octx.fillStyle = '#FFFFFF';
-          octx.fill(new Path2D(ROS_LP_PATH), 'evenodd');
+            octx.scale(sw / 360, sh / 90);
+            octx.fillStyle = '#FFFFFF';
+            octx.fill(new Path2D(ROS_LP_PATH), 'evenodd');
 
-          const data = octx.getImageData(0, 0, sw, sh).data;
-          for (let y = 0; y < sh; y += 2) {
-            for (let x = 0; x < sw; x += 2) {
-              if (data[(y * sw + x) * 4 + 3] > 120) {
-                seedPoints.push({
-                  nx: x / sw,
-                  ny: y / sh,
-                  color: pickColorByNormalizedY(y / sh)
-                });
+            const data = octx.getImageData(0, 0, sw, sh).data;
+            for (let y = 0; y < sh; y += 2) {
+              for (let x = 0; x < sw; x += 2) {
+                if (data[(y * sw + x) * 4 + 3] > 120) {
+                  seedPoints.push({
+                    nx: x / sw,
+                    ny: y / sh,
+                    color: pickColorByNormalizedY(y / sh)
+                  });
+                }
               }
             }
+          } catch {
+            for (let i = 0; i < 120; i += 1) {
+              const ny = Math.random();
+              seedPoints.push({
+                nx: 0.04 + Math.random() * 0.92,
+                ny: 0.1 + ny * 0.8,
+                color: pickColorByNormalizedY(ny)
+              });
+            }
           }
-        } catch {
-          // Fallback jika Path2D tidak tersedia
-          for (let i = 0; i < 120; i += 1) {
-            const ny = Math.random();
-            seedPoints.push({
-              nx: 0.04 + Math.random() * 0.92,
-              ny: 0.1 + ny * 0.8,
-              color: pickColorByNormalizedY(ny)
+        }
+
+        function resizeCanvas() {
+          const rect = canvas.getBoundingClientRect();
+          cssW = Math.max(120, Math.round(rect.width || 348));
+          cssH = Math.max(80, Math.round(rect.height || 180));
+          const stageRect = stage.getBoundingClientRect();
+          const stageW = stageRect.width || 256;
+          const stageH = stageRect.height || 96;
+          // Hitung area render aktual SVG 360x90 di dalam stage landscape 8:3 (patokan Logo 2)
+          const fitScale = Math.min(stageW / 360, stageH / 90);
+          const renderW = 360 * fitScale;
+          const renderH = 90 * fitScale;
+          padX = (cssW - renderW) / 2;
+          padY = (cssH - renderH) / 2;
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(cssW * dpr);
+          canvas.height = Math.round(cssH * dpr);
+          if (ctx) {
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+        }
+
+        function spawnParticles(count) {
+          if (seedPoints.length === 0) return;
+          const logoW = cssW - padX * 2;
+          const logoH = cssH - padY * 2;
+
+          for (let i = 0; i < count; i += 1) {
+            if (particles.length >= 210) break;
+            const pt = seedPoints[(Math.random() * seedPoints.length) | 0];
+            const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+            const speed = 0.25 + Math.random() * 0.95;
+            particles.push({
+              x: padX + pt.nx * logoW + (Math.random() - 0.5) * 2,
+              y: padY + pt.ny * logoH + (Math.random() - 0.5) * 2,
+              vx: Math.cos(angle) * speed * 0.68 + (Math.random() - 0.5) * 0.35,
+              vy: Math.sin(angle) * speed - Math.random() * 0.35,
+              size: 1.1 + Math.random() * 2.5,
+              alpha: 0.72 + Math.random() * 0.28,
+              life: 0,
+              maxLife: 28 + Math.random() * 34,
+              color: pt.color
             });
           }
         }
-      }
 
-      function resizeCanvas() {
-        const rect = canvas.getBoundingClientRect();
-        cssW = Math.max(120, Math.round(rect.width || 288));
-        cssH = Math.max(80, Math.round(rect.height || 140));
-        const stageRect = stage.getBoundingClientRect();
-        padX = (cssW - (stageRect.width || 196)) / 2;
-        padY = (cssH - (stageRect.height || 56)) / 2;
-
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(cssW * dpr);
-        canvas.height = Math.round(cssH * dpr);
-        if (ctx) {
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-      }
-
-      function spawnParticles(count) {
-        if (seedPoints.length === 0) return;
-        const logoW = cssW - padX * 2;
-        const logoH = cssH - padY * 2;
-
-        for (let i = 0; i < count; i += 1) {
-          if (particles.length >= 210) break;
-          const pt = seedPoints[(Math.random() * seedPoints.length) | 0];
-          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
-          const speed = 0.25 + Math.random() * 0.95;
-          particles.push({
-            x: padX + pt.nx * logoW + (Math.random() - 0.5) * 2,
-            y: padY + pt.ny * logoH + (Math.random() - 0.5) * 2,
-            vx: Math.cos(angle) * speed * 0.68 + (Math.random() - 0.5) * 0.35,
-            vy: Math.sin(angle) * speed - Math.random() * 0.35,
-            size: 1.1 + Math.random() * 2.5,
-            alpha: 0.72 + Math.random() * 0.28,
-            life: 0,
-            maxLife: 28 + Math.random() * 34,
-            color: pt.color
-          });
-        }
-      }
-
-      function applySvgDissolve(amount) {
-        if (displaceEl) {
-          if (amount > 0.008) {
-            group.setAttribute('filter', 'url(#rosLpDissolveFilter)');
-            displaceEl.setAttribute('scale', (amount * 34).toFixed(1));
-          } else {
-            group.removeAttribute('filter');
-            displaceEl.setAttribute('scale', '0');
-          }
-        }
-        svg.style.opacity = (1 - amount * 0.72).toFixed(3);
-        svg.style.transform = `scale(${(1 + amount * 0.03).toFixed(3)})`;
-      }
-
-      function tick() {
-        const target = isHovering ? 1 : 0;
-        const ease = isHovering ? 0.14 : 0.16;
-        dissolve += (target - dissolve) * ease;
-        if (Math.abs(target - dissolve) < 0.004) dissolve = target;
-
-        if (!reduceMotion) {
-          applySvgDissolve(dissolve);
-          if (isHovering && !isNavigating) {
-            spawnParticles(Math.ceil(3 + dissolve * 8));
-          }
-
-          if (ctx) {
-            ctx.clearRect(0, 0, cssW, cssH);
-            for (let i = particles.length - 1; i >= 0; i -= 1) {
-              const p = particles[i];
-              p.life += 1;
-              if (p.life >= p.maxLife) {
-                particles.splice(i, 1);
-                continue;
-              }
-              p.x += p.vx;
-              p.y += p.vy;
-              p.vx += (Math.random() - 0.5) * 0.06;
-              p.vy -= 0.014;
-              const fade = 1 - p.life / p.maxLife;
-              ctx.globalAlpha = p.alpha * fade;
-              ctx.fillStyle = p.color;
-              ctx.shadowColor = p.color === '#7F1D1D' ? '#DC2626' : p.color;
-              ctx.shadowBlur = p.size > 2 ? 7 : 3;
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, p.size * (0.45 + fade * 0.65), 0, Math.PI * 2);
-              ctx.fill();
+        function applySvgDissolve(amount) {
+          if (displaceEl) {
+            if (amount > 0.008) {
+              group.setAttribute('filter', 'url(#rosLpDissolveFilter)');
+              displaceEl.setAttribute('scale', (amount * 34).toFixed(1));
+            } else {
+              group.removeAttribute('filter');
+              displaceEl.setAttribute('scale', '0');
             }
-            ctx.globalAlpha = 1;
-            ctx.shadowBlur = 0;
           }
-        } else {
-          svg.style.opacity = isHovering ? '0.68' : '1';
+          svg.style.opacity = (1 - amount * 0.72).toFixed(3);
+          svg.style.transform = `scale(${(1 + amount * 0.03).toFixed(3)})`;
         }
 
-        if (isHovering || dissolve > 0.005 || particles.length > 0) {
-          rafId = requestAnimationFrame(tick);
-        } else {
-          rafId = null;
+        function tick() {
+          const target = isHovering ? 1 : 0;
+          const ease = isHovering ? 0.14 : 0.16;
+          dissolve += (target - dissolve) * ease;
+          if (Math.abs(target - dissolve) < 0.004) dissolve = target;
+
+          if (!reduceMotion) {
+            applySvgDissolve(dissolve);
+            if (isHovering && !isNavigating) {
+              spawnParticles(Math.ceil(3 + dissolve * 8));
+            }
+
+            if (ctx) {
+              ctx.clearRect(0, 0, cssW, cssH);
+              for (let i = particles.length - 1; i >= 0; i -= 1) {
+                const p = particles[i];
+                p.life += 1;
+                if (p.life >= p.maxLife) {
+                  particles.splice(i, 1);
+                  continue;
+                }
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vx += (Math.random() - 0.5) * 0.06;
+                p.vy -= 0.014;
+                const fade = 1 - p.life / p.maxLife;
+                ctx.globalAlpha = p.alpha * fade;
+                ctx.fillStyle = p.color;
+                ctx.shadowColor = p.color === '#7F1D1D' ? '#DC2626' : p.color;
+                ctx.shadowBlur = p.size > 2 ? 7 : 3;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size * (0.45 + fade * 0.65), 0, Math.PI * 2);
+                ctx.fill();
+              }
+              ctx.globalAlpha = 1;
+              ctx.shadowBlur = 0;
+            }
+          } else {
+            svg.style.opacity = isHovering ? '0.68' : '1';
+          }
+
+          if (isHovering || dissolve > 0.005 || particles.length > 0) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            rafId = null;
+            if (ctx) ctx.clearRect(0, 0, cssW, cssH);
+          }
+        }
+
+        function ensureLoop() {
+          if (rafId === null) {
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+
+        function resetPortalState() {
+          isNavigating = false;
+          isHovering = false;
+          dissolve = 0;
+          particles = [];
+          clearTimeout(navTimer);
+          overlay.classList.remove('is-active');
+          link.classList.remove('is-dissolving');
+          applySvgDissolve(0);
           if (ctx) ctx.clearRect(0, 0, cssW, cssH);
         }
-      }
 
-      function ensureLoop() {
-        if (rafId === null) {
-          rafId = requestAnimationFrame(tick);
-        }
-      }
-
-      function resetPortalState() {
-        isNavigating = false;
-        isHovering = false;
-        dissolve = 0;
-        particles = [];
-        clearTimeout(navTimer);
-        overlay.classList.remove('is-active');
-        link.classList.remove('is-dissolving');
-        applySvgDissolve(0);
-        if (ctx) ctx.clearRect(0, 0, cssW, cssH);
-      }
-
-      buildSeedPoints();
-      resizeCanvas();
-      window.addEventListener('resize', resizeCanvas);
-      window.addEventListener('pageshow', resetPortalState);
-
-      link.addEventListener('pointerenter', (e) => {
-        if (e.pointerType === 'touch') return;
+        buildSeedPoints();
         resizeCanvas();
-        isHovering = true;
-        link.classList.add('is-dissolving');
-        ensureLoop();
-      });
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('pageshow', resetPortalState);
 
-      link.addEventListener('pointerleave', () => {
-        isHovering = false;
-        link.classList.remove('is-dissolving');
-        ensureLoop();
-      });
-
-      link.addEventListener('click', (e) => {
-        // Biarkan Ctrl/Cmd/Shift/Middle click membuka tab baru secara native
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
-          return;
-        }
-        e.preventDefault();
-        if (isNavigating) return;
-        isNavigating = true;
-
-        const targetUrl = link.getAttribute('href');
-        const rect = stage.getBoundingClientRect();
-        const ox = rect.left + rect.width / 2;
-        const oy = rect.top + rect.height / 2;
-
-        overlay.style.setProperty('--ros-lp-ox', `${ox}px`);
-        overlay.style.setProperty('--ros-lp-oy', `${oy}px`);
-
-        if (!reduceMotion) {
+        link.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'touch') return;
           resizeCanvas();
-          spawnParticles(36);
+          isHovering = true;
+          link.classList.add('is-dissolving');
           ensureLoop();
-        }
+        });
 
-        // Memicu reflow supaya animasi clip-path selalu berjalan dari posisi logo
-        void overlay.offsetWidth;
-        overlay.classList.add('is-active');
+        link.addEventListener('pointerleave', () => {
+          isHovering = false;
+          link.classList.remove('is-dissolving');
+          ensureLoop();
+        });
 
-        navTimer = setTimeout(() => {
-          if (OPEN_IN_NEW_TAB) {
-            window.open(targetUrl, '_blank', 'noopener,noreferrer');
-            setTimeout(resetPortalState, 300);
-          } else {
-            window.location.href = targetUrl;
+        link.addEventListener('click', (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+            return;
           }
-        }, reduceMotion ? 100 : NAV_DELAY_MS);
-      });
-    }
+          e.preventDefault();
+          if (isNavigating) return;
+          isNavigating = true;
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initRosLogPasienPortal);
-    } else {
-      initRosLogPasienPortal();
-    }
-  })();
-        <!-- Wadah Ikon Landscape -->
-        <div class="w-full h-14 sm:h-20 rounded-lg sm:rounded-xl bg-portal-bg/90 border border-portal-border group-hover:bg-portal-blueSoft/60 group-hover:border-portal-sky/60 flex items-center justify-center px-2 sm:px-4 transition-colors">
-          <svg class="logo-svg w-6 h-6 sm:w-9 sm:h-9 text-slate-300 group-hover:text-portal-sky" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <rect x="3" y="3" width="7" height="7" rx="1.5" />
-            <rect x="14" y="3" width="7" height="7" rx="1.5" />
-            <rect x="14" y="14" width="7" height="7" rx="1.5" />
-            <rect x="3" y="14" width="7" height="7" rx="1.5" />
-          </svg>
-        </div>
+          const targetUrl = link.getAttribute('href');
+          const rect = stage.getBoundingClientRect();
+          const ox = rect.left + rect.width / 2;
+          const oy = rect.top + rect.height / 2;
 
-        <h2 class="text-xs sm:text-base font-semibold text-portal-text group-hover:text-portal-sky transition-colors truncate w-full">
-          Dashboard
-        </h2>
-      </a>
+          overlay.style.setProperty('--ros-lp-ox', `${ox}px`);
+          overlay.style.setProperty('--ros-lp-oy', `${oy}px`);
 
-      <!-- Kartu Logo 2 (Landscape) -->
-      <!-- ========================================================================
-       MULAI: EMBED ICON PORTAL WEB ROS (Salin seluruh blok ini ke portal web)
-       - Tanpa list, tanpa kotak, tanpa border, tanpa background.
-       - Otomatis menghasilkan efek bubble glossy sesuai warna tema logo.
-       - Pengaturan mudah cukup melalui atribut data-* di elemen <a> berikut:
-           href                 : Tujuan URL Web App
-           data-logo-src        : Kosongkan untuk logo ROS bawaan, atau isi URL
-                                  logo PNG/SVG Anda (misal: "logo.png" atau
-                                  "https://teamros08.github.io/Ros/logo.png")
-           data-logo-alt        : Teks alternatif logo untuk aksesibilitas
-           data-size            : Ukuran lebar logo dalam piksel (contoh: 140)
-           data-open-mode       : "self"  = pindah di tab yang sama (setelah bubble)
-                                  "blank" = buka di tab baru (aman di iframe portal)
-                                  "top"   = pindah di frame terluar portal
-           data-delay           : Jeda animasi bubble sebelum redirect (ms)
-           data-bubble-count    : Jumlah bubble per klik (disarankan: 28 - 45)
-           data-auto-color      : "true" = coba ekstrak warna langsung dari logo PNG
-                                  "false" = selalu gunakan palet pink tema ROS
-           data-theme-colors    : Opsional, override hex dipisah koma
-                                  Contoh: "#FFD1E8,#FF4FA3,#DB2777,#FF80BF"
-           data-position        : "inline" (default, ikut tata letak portal) atau
-                                  "floating-br" (melayang di pojok kanan bawah)
-       ======================================================================== -->
+          if (!reduceMotion) {
+            resizeCanvas();
+            spawnParticles(36);
+            ensureLoop();
+          }
 
-  <a
-    class="ros-portal-icon"
-    data-ros-portal-icon="true"
-    href="https://teamros08.github.io/Ros/"
-    data-logo-src=""
-    data-logo-alt="Buka Sistem Absensi ROS"
-    data-size="140"
-    data-open-mode="self"
-    data-delay="780"
-    data-bubble-count="36"
-    data-auto-color="true"
-    data-theme-colors="#FFD1E8,#FF4FA3,#DB2777,#F9A8D4,#FF80BF,#EC4899"
-    data-position="inline"
-    aria-label="Buka Sistem Absensi ROS"
-    title="Buka Sistem Absensi ROS"
-  ></a>
+          void overlay.offsetWidth;
+          overlay.classList.add('is-active');
 
+          navTimer = setTimeout(() => {
+            if (OPEN_IN_NEW_TAB) {
+              window.open(targetUrl, '_blank', 'noopener,noreferrer');
+              setTimeout(resetPortalState, 300);
+            } else {
+              window.location.href = targetUrl;
+            }
+          }, reduceMotion ? 100 : NAV_DELAY_MS);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initRosLogPasienPortal);
+      } else {
+        initRosLogPasienPortal();
+      }
+    })();
+  </script>
+
+  <!-- SCRIPT 2: SISTEM ABSENSI ROS (Efek Bubble Glossy 3D) -->
   <script>
     (function () {
       'use strict';
 
-      // Palet default mengikuti tema warna pink logo ROS
+      // Palet warna bubble & glow diselaraskan dengan warna hot-pink logo baru (#EC3A72)
       const DEFAULT_THEME_COLORS = [
-        '#FFD1E8', // Pink muda terang (highlight)
-        '#FF4FA3', // Pink neon utama
-        '#DB2777', // Pink rose dalam
-        '#F9A8D4', // Pink pastel sparkle
-        '#FF80BF', // Candy pink titik sparkle
-        '#EC4899'  // Magenta glow
+        '#FFD1E8',
+        '#EC3A72',
+        '#FF4FA3',
+        '#DB2777',
+        '#F9A8D4',
+        '#FF80BF'
       ];
 
-      // Logo SVG bawaan transparan tanpa background (digunakan bila data-logo-src kosong / gagal dimuat)
+      // Logo ROS retro 3D (pink #EC3A72, outline putih stiker, ekstrusi hitam 3D, dot counter R & O) + bubble glossy dekoratif
       const FALLBACK_LOGO_SVG = `
-        <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" draggable="false">
+        <svg viewBox="-10 -2 380 142.5" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" draggable="false">
           <defs>
-            <linearGradient id="rosLogoPinkGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#FFD1E8" />
-              <stop offset="48%" stop-color="#FF4FA3" />
-              <stop offset="100%" stop-color="#DB2777" />
-            </linearGradient>
-            <linearGradient id="rosLogoGloss" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.82" />
-              <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.16" />
-              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-            </linearGradient>
             <radialGradient id="rosOrbGrad" cx="32%" cy="30%" r="70%">
               <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
               <stop offset="45%" stop-color="#FF80BF" stop-opacity="0.72" />
-              <stop offset="100%" stop-color="#DB2777" stop-opacity="0.92" />
+              <stop offset="100%" stop-color="#EC3A72" stop-opacity="0.94" />
             </radialGradient>
-            <clipPath id="rosLogoTopSheen">
-              <rect x="0" y="0" width="240" height="62" />
-            </clipPath>
+            <!-- Bentuk dasar front-face huruf R, O, S bergaya retro chunky -->
+            <path
+              id="rosAbsGlyphR"
+              d="M18 30 Q18 24 24 24 L82 24 C110 24 121 32 121 48 C121 59 115 67 104 71 C116 74 122 82 122 93 L122 96 Q122 102 116 102 L85 102 Q80 102 78 98 L70 83 L56 83 L56 96 Q56 102 50 102 L24 102 Q18 102 18 96 Z"
+            />
+            <ellipse id="rosAbsGlyphO" cx="178" cy="62.5" rx="49" ry="40.5" />
+            <path
+              id="rosAbsGlyphS"
+              d="M284 22 C314 22 329 27 329 39 Q329 44.4 324 44.4 L278 44.4 C272 44.4 272 53.6 278 53.6 L304 53.6 C323 53.6 332 62.5 332 77 C332 95 316 103 284 103 C252 103 236 98 236 86 Q236 80.6 241 80.6 L290 80.6 C296 80.6 296 71.4 290 71.4 L262 71.4 C244 71.4 236 62.5 236 48 C236 30 252 22 284 22 Z"
+            />
           </defs>
 
-          <!-- Gelembung mikro dekoratif mengikuti tema logo -->
-          <circle cx="28" cy="36" r="6.5" fill="url(#rosOrbGrad)" />
-          <circle cx="209" cy="28" r="5" fill="url(#rosOrbGrad)" opacity="0.9" />
-          <circle cx="218" cy="46" r="3.2" fill="#FFD1E8" opacity="0.92" />
+          <!-- Gelembung glossy & kilauan dekoratif di sekitar logo -->
+          <circle cx="2" cy="18" r="6" fill="url(#rosOrbGrad)" />
+          <circle cx="-2" cy="36" r="3.4" fill="#FFD1E8" opacity="0.92" />
+          <circle cx="354" cy="18" r="5.8" fill="url(#rosOrbGrad)" opacity="0.92" />
+          <circle cx="362" cy="36" r="3.4" fill="#FFD1E8" opacity="0.92" />
+          <circle cx="354" cy="112" r="4.6" fill="url(#rosOrbGrad)" opacity="0.88" />
 
-          <!-- Bintang sparkle halus -->
-          <path d="M40 20 L42.2 26.2 L48.4 28.4 L42.2 30.6 L40 36.8 L37.8 30.6 L31.6 28.4 L37.8 26.2 Z" fill="#F9A8D4" />
-          <path d="M196 86 L197.7 90.6 L202.3 92.3 L197.7 94 L196 98.6 L194.3 94 L189.7 92.3 L194.3 90.6 Z" fill="#FF80BF" />
-          <path d="M26 88 L27.3 91.5 L30.8 92.8 L27.3 94.1 L26 97.6 L24.7 94.1 L21.2 92.8 L24.7 91.5 Z" fill="#FFD1E8" />
+          <path d="M124 3 L125.6 7.4 L130 9 L125.6 10.6 L124 15 L122.4 10.6 L118 9 L122.4 7.4 Z" fill="#F9A8D4" />
+          <path d="M338 5 L339.4 8.6 L343 10 L339.4 11.4 L338 15 L336.6 11.4 L333 10 L336.6 8.6 Z" fill="#FF80BF" />
+          <path d="M124 122 L125.4 125.6 L129 127 L125.4 128.4 L124 132 L122.6 128.4 L119 127 L122.6 125.6 Z" fill="#FFD1E8" />
+          <path d="M8 113 L9.3 116.5 L12.8 117.8 L9.3 119.1 L8 122.6 L6.7 119.1 L3.2 117.8 L6.7 116.5 Z" fill="#F9A8D4" opacity="0.9" />
 
-          <!-- Tipografi logo ROS transparan tanpa kotak/background -->
-          <text
-            x="120"
-            y="88"
-            text-anchor="middle"
-            font-family="'Arial Rounded MT Bold', 'Fredoka', 'Nunito', 'Poppins', 'Segoe UI', system-ui, sans-serif"
-            font-size="82"
-            font-weight="900"
-            letter-spacing="-2"
-            fill="url(#rosLogoPinkGrad)"
-            stroke="#33051A"
-            stroke-width="11"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-            paint-order="stroke fill"
-          >ROS</text>
+          <!-- Huruf R (lapisan ekstrusi 3D hitam -> outline putih stiker -> garis hitam tipis -> isi hot-pink -> dot counter) -->
+          <g id="rosAbsLetterR">
+            <g fill="#111111" stroke="#111111" stroke-width="10.4" stroke-linejoin="round" stroke-linecap="round">
+              <use href="#rosAbsGlyphR" transform="translate(10, 8)" />
+              <use href="#rosAbsGlyphR" transform="translate(9, 7.2)" />
+              <use href="#rosAbsGlyphR" transform="translate(8, 6.4)" />
+              <use href="#rosAbsGlyphR" transform="translate(7, 5.6)" />
+              <use href="#rosAbsGlyphR" transform="translate(6, 4.8)" />
+              <use href="#rosAbsGlyphR" transform="translate(5, 4)" />
+              <use href="#rosAbsGlyphR" transform="translate(4, 3.2)" />
+              <use href="#rosAbsGlyphR" transform="translate(3, 2.4)" />
+              <use href="#rosAbsGlyphR" transform="translate(2, 1.6)" />
+              <use href="#rosAbsGlyphR" transform="translate(1, 0.8)" />
+              <use href="#rosAbsGlyphR" />
+            </g>
+            <use href="#rosAbsGlyphR" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.8" stroke-linejoin="round" stroke-linecap="round" />
+            <use href="#rosAbsGlyphR" fill="#111111" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+            <use href="#rosAbsGlyphR" fill="#EC3A72" stroke="none" />
+            <circle cx="63" cy="52" r="6.7" fill="#111111" />
+            <circle cx="63" cy="52" r="5.3" fill="#FFFFFF" />
+            <circle cx="63" cy="52" r="2.7" fill="#111111" />
+          </g>
 
-          <!-- Kilau glossy bagian atas huruf -->
-          <g clip-path="url(#rosLogoTopSheen)">
-            <text
-              x="120"
-              y="88"
-              text-anchor="middle"
-              font-family="'Arial Rounded MT Bold', 'Fredoka', 'Nunito', 'Poppins', 'Segoe UI', system-ui, sans-serif"
-              font-size="82"
-              font-weight="900"
-              letter-spacing="-2"
-              fill="url(#rosLogoGloss)"
-              stroke="none"
-            >ROS</text>
+          <!-- Huruf O (menumpuk rapi di depan ekstrusi R) -->
+          <g id="rosAbsLetterO">
+            <g fill="#111111" stroke="#111111" stroke-width="10.4" stroke-linejoin="round" stroke-linecap="round">
+              <use href="#rosAbsGlyphO" transform="translate(10, 8)" />
+              <use href="#rosAbsGlyphO" transform="translate(9, 7.2)" />
+              <use href="#rosAbsGlyphO" transform="translate(8, 6.4)" />
+              <use href="#rosAbsGlyphO" transform="translate(7, 5.6)" />
+              <use href="#rosAbsGlyphO" transform="translate(6, 4.8)" />
+              <use href="#rosAbsGlyphO" transform="translate(5, 4)" />
+              <use href="#rosAbsGlyphO" transform="translate(4, 3.2)" />
+              <use href="#rosAbsGlyphO" transform="translate(3, 2.4)" />
+              <use href="#rosAbsGlyphO" transform="translate(2, 1.6)" />
+              <use href="#rosAbsGlyphO" transform="translate(1, 0.8)" />
+              <use href="#rosAbsGlyphO" />
+            </g>
+            <use href="#rosAbsGlyphO" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.8" stroke-linejoin="round" stroke-linecap="round" />
+            <use href="#rosAbsGlyphO" fill="#111111" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+            <use href="#rosAbsGlyphO" fill="#EC3A72" stroke="none" />
+            <circle cx="178" cy="62.5" r="6.7" fill="#111111" />
+            <circle cx="178" cy="62.5" r="5.3" fill="#FFFFFF" />
+            <circle cx="178" cy="62.5" r="2.7" fill="#111111" />
+          </g>
+
+          <!-- Huruf S (menumpuk rapi di depan ekstrusi O) -->
+          <g id="rosAbsLetterS">
+            <g fill="#111111" stroke="#111111" stroke-width="10.4" stroke-linejoin="round" stroke-linecap="round">
+              <use href="#rosAbsGlyphS" transform="translate(10, 8)" />
+              <use href="#rosAbsGlyphS" transform="translate(9, 7.2)" />
+              <use href="#rosAbsGlyphS" transform="translate(8, 6.4)" />
+              <use href="#rosAbsGlyphS" transform="translate(7, 5.6)" />
+              <use href="#rosAbsGlyphS" transform="translate(6, 4.8)" />
+              <use href="#rosAbsGlyphS" transform="translate(5, 4)" />
+              <use href="#rosAbsGlyphS" transform="translate(4, 3.2)" />
+              <use href="#rosAbsGlyphS" transform="translate(3, 2.4)" />
+              <use href="#rosAbsGlyphS" transform="translate(2, 1.6)" />
+              <use href="#rosAbsGlyphS" transform="translate(1, 0.8)" />
+              <use href="#rosAbsGlyphS" />
+            </g>
+            <use href="#rosAbsGlyphS" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.8" stroke-linejoin="round" stroke-linecap="round" />
+            <use href="#rosAbsGlyphS" fill="#111111" stroke="#111111" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+            <use href="#rosAbsGlyphS" fill="#EC3A72" stroke="none" />
           </g>
         </svg>
       `;
 
-      // ======================================================================
-      // 1. INJEKSI STYLE SCOPED (TANPA BACKGROUND, BORDER, ATAU LIST)
-      // ======================================================================
       function injectStylesOnce() {
         const styleId = 'ros-portal-icon-styles';
         if (document.getElementById(styleId)) return;
@@ -971,44 +1173,53 @@
         style.id = styleId;
         style.textContent = `
           a.ros-portal-icon {
-            display: inline-flex;
+            display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
             position: relative;
+            width: 100%;
+            gap: var(--ros-logo-gap, 10px);
             background: transparent !important;
             background-color: transparent !important;
             border: none !important;
             outline: none;
             box-shadow: none !important;
-            padding: 0 !important;
+            padding: var(--ros-logo-pad-y, 12px) var(--ros-logo-pad-x, 10px);
             margin: 0;
             text-decoration: none !important;
             list-style: none !important;
-            line-height: 0;
+            line-height: normal;
             cursor: pointer;
             user-select: none;
             -webkit-user-select: none;
             -webkit-tap-highlight-color: transparent;
-            transform-origin: center center;
-            will-change: transform, filter;
-            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-                        filter 0.24s ease;
           }
 
-          /* Opsi floating bila data-position="floating-br" digunakan */
           a.ros-portal-icon[data-position="floating-br"] {
             position: fixed;
             right: 22px;
             bottom: 22px;
             z-index: 2147483000;
+            width: auto;
+          }
+
+          a.ros-portal-icon .ros-portal-logo-stage {
+            transform-origin: center center;
+            will-change: transform, filter;
+            /* Pendar lembut agar ekstrusi hitam 3D tetap kontras di atas latar gelap portal */
+            filter: drop-shadow(0 0 8px rgba(236, 58, 114, 0.55))
+                    drop-shadow(0 0 18px rgba(255, 79, 163, 0.28));
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.24s ease;
           }
 
           a.ros-portal-icon img,
           a.ros-portal-icon svg {
             display: block;
-            width: var(--ros-icon-size, 140px);
-            max-width: 100%;
-            height: auto;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
             background: transparent !important;
             border: none !important;
             box-shadow: none !important;
@@ -1016,23 +1227,28 @@
             -webkit-user-drag: none;
           }
 
-          /* Bayangan cahaya lembut hanya mengikuti siluet transparan logo (tanpa kotak) */
-          a.ros-portal-icon:hover {
-            transform: scale(1.07);
-            filter: drop-shadow(0 0 14px var(--ros-glow-color, rgba(255, 79, 163, 0.65)));
+          a.ros-portal-icon:hover .ros-portal-logo-stage {
+            transform: translateY(-3px) scale(1.045);
+            filter: drop-shadow(0 0 16px var(--ros-glow-color, rgba(255, 79, 163, 0.85)))
+                    drop-shadow(0 0 30px rgba(236, 58, 114, 0.5));
           }
 
           a.ros-portal-icon:focus-visible {
+            outline: 2px solid #FF4FA3;
+            outline-offset: 6px;
+            border-radius: 14px;
+          }
+
+          a.ros-portal-icon:focus-visible .ros-portal-logo-stage {
             filter: drop-shadow(0 0 12px var(--ros-glow-color, rgba(255, 79, 163, 0.85)))
                     drop-shadow(0 0 24px rgba(255, 209, 232, 0.6));
           }
 
-          a.ros-portal-icon:active {
-            transform: scale(0.93);
+          a.ros-portal-icon:active .ros-portal-logo-stage {
+            transform: scale(0.95);
           }
 
-          /* Efek elastis bubble saat logo diklik */
-          a.ros-portal-icon.is-popping {
+          a.ros-portal-icon.is-popping .ros-portal-logo-stage {
             animation: rosPortalBubbleBounce 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
           }
 
@@ -1045,7 +1261,6 @@
             100% { transform: scale(1, 1); filter: drop-shadow(0 0 8px var(--ros-glow-color, rgba(255, 79, 163, 0.35))); }
           }
 
-          /* Overlay canvas full-screen tanpa mengganggu klik portal */
           #ros-portal-bubble-canvas {
             position: fixed;
             inset: 0;
@@ -1057,8 +1272,8 @@
           }
 
           @media (prefers-reduced-motion: reduce) {
-            a.ros-portal-icon,
-            a.ros-portal-icon.is-popping {
+            a.ros-portal-icon .ros-portal-logo-stage,
+            a.ros-portal-icon.is-popping .ros-portal-logo-stage {
               animation: none !important;
               transition: filter 0.15s ease !important;
             }
@@ -1067,14 +1282,10 @@
         document.head.appendChild(style);
       }
 
-      // ======================================================================
-      // 2. UTILITAS WARNA & EKSTRAKSI WARNA OTOMATIS DARI GAMBAR LOGO
-      // ======================================================================
       function parseColorToRgb(colorStr) {
         const str = String(colorStr || '').trim();
         if (!str) return { r: 255, g: 79, b: 163 };
 
-        // Format #rgb atau #rrggbb
         if (str.startsWith('#')) {
           let hex = str.slice(1);
           if (hex.length === 3) {
@@ -1083,16 +1294,11 @@
           if (hex.length === 6) {
             const num = parseInt(hex, 16);
             if (!Number.isNaN(num)) {
-              return {
-                r: (num >> 16) & 255,
-                g: (num >> 8) & 255,
-                b: num & 255
-              };
+              return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
             }
           }
         }
 
-        // Format rgb(r, g, b) atau rgba(r, g, b, a)
         const match = str.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
         if (match) {
           return {
@@ -1126,10 +1332,6 @@
         return items.length ? items : DEFAULT_THEME_COLORS.slice();
       }
 
-      /**
-       * Mencoba mengekstrak warna dominan dari file gambar logo eksternal (dengan CORS probe aman).
-       * Apabila host gambar tidak mendukung CORS, fungsi diam-diam mengembalikan palet fallback.
-       */
       function probeLogoPalette(src, fallbackPalette, callback) {
         try {
           if (!src || /^data:image\/svg\+xml/i.test(src)) {
@@ -1161,7 +1363,6 @@
                 const b = pixels[i + 2];
                 const a = pixels[i + 3];
 
-                // Abaikan area transparan, outline sangat gelap, putih polos, dan abu-abu kusam
                 if (a < 140) continue;
                 const lum = (r + g + b) / 3;
                 const chroma = Math.max(r, g, b) - Math.min(r, g, b);
@@ -1215,9 +1416,6 @@
         }
       }
 
-      // ======================================================================
-      // 3. ENGINE ANIMASI BUBBLE GLOSSY (CANVAS 60FPS, ZERO IDLE CPU)
-      // ======================================================================
       const bubbleEngine = (function () {
         let canvas = null;
         let ctx = null;
@@ -1272,7 +1470,6 @@
             duration: 240
           });
 
-          // 3 tetesan kecil saat gelembung pecah
           for (let i = 0; i < 3; i++) {
             const angle = Math.random() * Math.PI * 2;
             const speed = 36 + Math.random() * 68;
@@ -1302,7 +1499,6 @@
           const primary = colors[1] || colors[0];
           const secondary = colors[0] || primary;
 
-          // 2 gelombang ripple halus keluar langsung dari logo
           rings.push({
             x: originX,
             y: originY,
@@ -1324,7 +1520,6 @@
             duration: 720
           });
 
-          // Semburan gelembung glossy 3D berbagai ukuran
           const bubbleCount = Math.max(12, Math.min(72, parseInt(count, 10) || 36));
           for (let i = 0; i < bubbleCount; i++) {
             const angle = (Math.PI * 2 * i) / bubbleCount + (Math.random() - 0.5) * 0.55;
@@ -1332,10 +1527,10 @@
             const tier = Math.random();
             const radius =
               tier < 0.42
-                ? 4 + Math.random() * 5.5     // Bubble mikro
+                ? 4 + Math.random() * 5.5
                 : tier < 0.80
-                ? 9.5 + Math.random() * 10    // Bubble sedang
-                : 19.5 + Math.random() * 13;  // Bubble hero besar
+                ? 9.5 + Math.random() * 10
+                : 19.5 + Math.random() * 13;
 
             const color = colors[Math.floor(Math.random() * colors.length)];
             const spawnSpread = baseRadius * (0.1 + Math.random() * 0.35);
@@ -1344,7 +1539,7 @@
               x: originX + Math.cos(angle) * spawnSpread,
               y: originY + Math.sin(angle) * spawnSpread,
               vx: Math.cos(angle) * speed,
-              vy: Math.sin(angle) * speed - 48 - Math.random() * 55, // Daya apung ke atas
+              vy: Math.sin(angle) * speed - 48 - Math.random() * 55,
               radius,
               color,
               lightColor: lightenColor(color, 0.52),
@@ -1358,7 +1553,6 @@
             });
           }
 
-          // Sparkle bintang 4 sudut agar selaras dengan identitas visual logo ROS
           const sparkleCount = Math.max(6, Math.round(bubbleCount * 0.28));
           for (let i = 0; i < sparkleCount; i++) {
             const angle = Math.random() * Math.PI * 2;
@@ -1388,7 +1582,6 @@
         function drawGlossyBubble(x, y, r, color, lightColor, alpha) {
           if (r <= 0.5 || alpha <= 0.01) return;
 
-          // Isi gelembung transparan dengan gradasi cahaya
           const bodyGrad = ctx.createRadialGradient(
             x - r * 0.32,
             y - r * 0.34,
@@ -1407,12 +1600,10 @@
           ctx.fillStyle = bodyGrad;
           ctx.fill();
 
-          // Tepi bubble berwarna tema logo
           ctx.lineWidth = Math.max(1, r * 0.085);
           ctx.strokeStyle = toRgba(color, alpha * 0.92);
           ctx.stroke();
 
-          // Kilau lengkung kaca (specular reflection) kiri atas
           ctx.save();
           ctx.translate(x - r * 0.34, y - r * 0.34);
           ctx.rotate(-Math.PI / 4);
@@ -1422,7 +1613,6 @@
           ctx.fill();
           ctx.restore();
 
-          // Pantulan titik kecil kanan bawah
           ctx.beginPath();
           ctx.arc(x + r * 0.40, y + r * 0.38, Math.max(0.8, r * 0.10), 0, Math.PI * 2);
           ctx.fillStyle = toRgba('#FFFFFF', alpha * 0.62);
@@ -1470,7 +1660,6 @@
 
           ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-          // 1. Update & gambar ripple rings
           for (let i = rings.length - 1; i >= 0; i--) {
             const rg = rings[i];
             rg.age += dtMs;
@@ -1489,7 +1678,6 @@
             ctx.stroke();
           }
 
-          // 2. Update & gambar pop rings saat bubble pecah
           for (let i = pops.length - 1; i >= 0; i--) {
             const p = pops[i];
             p.age += dtMs;
@@ -1507,7 +1695,6 @@
             ctx.stroke();
           }
 
-          // 3. Update & gambar bubble glossy
           for (let i = bubbles.length - 1; i >= 0; i--) {
             const b = bubbles[i];
             b.age += dtMs;
@@ -1522,17 +1709,15 @@
               continue;
             }
 
-            // Hambatan udara + daya apung ringan ke atas + goyangan sinusoidal
             const drag = Math.pow(0.08, dt);
             b.vx *= drag;
             b.vy *= drag;
-            b.vy -= 92 * dt; // Efek mengapung lembut ke atas
+            b.vy -= 92 * dt;
 
             const wobbleX = Math.sin((b.age / 1000) * b.wobbleFreq + b.wobblePhase) * b.wobbleAmp * dt;
             b.x += b.vx * dt + wobbleX;
             b.y += b.vy * dt;
 
-            // Efek muncul membesar (pop-in) lalu sedikit mengembang sebelum menghilang
             const scaleIn = t < 0.14 ? 0.3 + 0.7 * (1 - Math.pow(1 - t / 0.14, 3)) : 1;
             const swellOut = b.canPop && t > 0.74 ? 1 + ((t - 0.74) / 0.11) * 0.18 : 1;
             const alpha = t > 0.72 ? Math.max(0, 1 - (t - 0.72) / 0.28) : 0.96;
@@ -1540,7 +1725,6 @@
             drawGlossyBubble(b.x, b.y, b.radius * scaleIn * swellOut, b.color, b.lightColor, alpha);
           }
 
-          // 4. Update & gambar sparkle & tetesan pop
           for (let i = sparkles.length - 1; i >= 0; i--) {
             const s = sparkles[i];
             s.age += dtMs;
@@ -1569,31 +1753,26 @@
         return { emit };
       })();
 
-      // ======================================================================
-      // 4. INISIALISASI SETIAP ELEMEN ICON PORTAL ROS
-      // ======================================================================
       function setupPortalIcon(anchor) {
         if (!anchor || anchor.dataset.rosInitialized === 'true') return;
         anchor.dataset.rosInitialized = 'true';
 
-        const targetUrl = anchor.getAttribute('href') || 'https://teamros08.github.io/Ros/';
+        const targetUrl = anchor.getAttribute('href') || 'https://rosmedikadigitaldata-crypto.github.io/TroopersAttendanceList/';
         const logoSrc = (anchor.getAttribute('data-logo-src') || '').trim();
-        const logoAlt = (anchor.getAttribute('data-logo-alt') || 'Buka Sistem Absensi ROS').trim();
-        const logoSize = Math.max(36, parseInt(anchor.getAttribute('data-size'), 10) || 140);
+        const logoAlt = (anchor.getAttribute('data-logo-alt') || 'Buka Absensi Event ROS').trim();
         const openMode = (anchor.getAttribute('data-open-mode') || 'self').trim().toLowerCase();
         const delayMs = Math.max(0, parseInt(anchor.getAttribute('data-delay'), 10) || 780);
         const bubbleCount = Math.max(12, parseInt(anchor.getAttribute('data-bubble-count'), 10) || 36);
         const autoColor = anchor.getAttribute('data-auto-color') !== 'false';
         const fallbackPalette = parseThemeAttribute(anchor.getAttribute('data-theme-colors'));
+        // Sisipkan logo ke wadah stage agar teks label di bawahnya tidak tertimpa
+        const stageTarget = anchor.querySelector('.ros-portal-logo-stage') || anchor;
 
         let activePalette = fallbackPalette.slice();
         let isRedirecting = false;
 
-        // Terapkan ukuran & warna glow mengikuti palet logo
-        anchor.style.setProperty('--ros-icon-size', `${logoSize}px`);
         anchor.style.setProperty('--ros-glow-color', toRgba(activePalette[1] || activePalette[0], 0.72));
 
-        // Atur atribut target alami agar ramah browser & aksesibilitas
         if (openMode === 'blank') {
           anchor.setAttribute('target', '_blank');
           anchor.setAttribute('rel', 'noopener noreferrer');
@@ -1603,9 +1782,8 @@
           anchor.removeAttribute('target');
         }
 
-        // Pasang logo gambar kustom (atau fallback ke SVG transparan ROS)
         function mountFallbackSvg() {
-          anchor.innerHTML = FALLBACK_LOGO_SVG;
+          stageTarget.innerHTML = FALLBACK_LOGO_SVG;
         }
 
         if (logoSrc) {
@@ -1615,13 +1793,11 @@
           img.draggable = false;
           img.decoding = 'async';
           img.onerror = function () {
-            // Jika path gambar belum tersedia / salah ketik, otomatis tampilkan SVG ROS transparan
             mountFallbackSvg();
           };
-          anchor.innerHTML = '';
-          anchor.appendChild(img);
+          stageTarget.innerHTML = '';
+          stageTarget.appendChild(img);
 
-          // Opsional: ekstrak warna dominan dari file gambar logo
           if (autoColor) {
             probeLogoPalette(logoSrc, fallbackPalette, function (detectedPalette) {
               activePalette = detectedPalette;
@@ -1633,19 +1809,18 @@
         }
 
         function triggerBubblePop(event) {
-          const rect = anchor.getBoundingClientRect();
+          // Pusat letupan gelembung diarahkan tepat ke tengah logo (bukan termasuk label)
+          const rect = stageTarget.getBoundingClientRect();
           const centerX = rect.left + rect.width / 2;
           const centerY = rect.top + rect.height / 2;
           const baseRadius = Math.max(rect.width, rect.height) * 0.55;
 
-          // Padukan titik pusat logo & titik klik agar arah bubble terasa organik
           const hasPointer = event && typeof event.clientX === 'number' && event.clientX > 0;
           const originX = hasPointer ? centerX * 0.7 + event.clientX * 0.3 : centerX;
           const originY = hasPointer ? centerY * 0.7 + event.clientY * 0.3 : centerY;
 
-          // Reset & putar ulang animasi pantulan elastis bubble pada logo
           anchor.classList.remove('is-popping');
-          void anchor.offsetWidth; // Force reflow agar klik berturut-turut tetap memantul
+          void anchor.offsetWidth;
           anchor.classList.add('is-popping');
 
           bubbleEngine.emit(originX, originY, baseRadius, activePalette, bubbleCount);
@@ -1658,7 +1833,6 @@
               return;
             }
           } catch (crossOriginErr) {
-            // Fallback aman jika iframe portal melarang akses window.top
             window.open(targetUrl, '_blank', 'noopener,noreferrer');
             return;
           }
@@ -1673,12 +1847,10 @@
         anchor.addEventListener('click', function (event) {
           triggerBubblePop(event);
 
-          // Biarkan kombinasi Ctrl/Cmd/Shift/Middle-click berjalan alami
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button === 1) {
             return;
           }
 
-          // Mode "blank" membuka tab baru langsung agar tidak terblokir popup blocker sambil bubble tetap meledak
           if (openMode === 'blank') {
             return;
           }
@@ -1699,7 +1871,6 @@
         nodes.forEach(setupPortalIcon);
       }
 
-      // Ekspos API kecil agar bisa dipanggil ulang jika icon disisipkan secara dinamis di portal
       window.ROSPortalIcon = {
         scan: scanAllIcons,
         burst: function (selectorOrEl) {
@@ -1727,33 +1898,47 @@
         scanAllIcons();
       }
     })();
+  </script>
 
-  <!-- Toast Notifikasi Interaktif -->
-  <div
-    id="toast"
-    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-portal-card border border-portal-border text-portal-text text-xs font-medium shadow-lg flex items-center gap-2 z-50"
-    role="status"
-    aria-live="polite"
-  >
-    <span class="w-2 h-2 rounded-full bg-portal-sky"></span>
-    <span id="toast-text">Membuka layanan...</span>
-  </div>
+  <!-- SCRIPT 3: ROS PHARMACIST (Pengaturan URL Portal) -->
+  <script id="ros-portal-logo-script">
+    // URL Webapp ROS Pharmacist
+    const ROS_WEBAPP_URL = 'https://rosmedikadigitaldata-crypto.github.io/PharmacistLog/';
 
+    // Mengatur atribut href pada tautan logo portal ROS Pharmacist secara aman
+    function setRosPortalUrl(url) {
+      try {
+        const linkEl = document.getElementById('ros-portal-icon-link');
+        if (linkEl && url) linkEl.setAttribute('href', url);
+      } catch (err) {
+        console.warn('Gagal mengatur URL portal ROS:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => setRosPortalUrl(ROS_WEBAPP_URL));
+    } else {
+      setRosPortalUrl(ROS_WEBAPP_URL);
+    }
+  </script>
+
+  <!-- SCRIPT 4: PORTAL GLOBAL (Tahun & Toast Notifikasi) -->
   <script>
-    // Set tahun berjalan secara otomatis
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const yearEl = document.getElementById('year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
 
-    // Feedback notifikasi halus saat kartu logo diklik
     const toast = document.getElementById('toast');
     const toastText = document.getElementById('toast-text');
     let toastTimer;
 
-    document.querySelectorAll('.logo-card').forEach((card) => {
-      card.addEventListener('click', (e) => {
-        const name = card.getAttribute('data-name') || 'Layanan';
-        toastText.textContent = `Membuka ${name}...`;
+    // Menampilkan notifikasi toast sementara secara aman
+    function showToast(message) {
+      try {
+        if (!toast || !toastText) return;
+        toastText.textContent = message;
         toast.classList.remove('hidden', 'toast-enter');
-        // Memicu ulang animasi
         void toast.offsetWidth;
         toast.classList.add('toast-enter');
 
@@ -1761,8 +1946,25 @@
         toastTimer = setTimeout(() => {
           toast.classList.add('hidden');
         }, 2200);
+      } catch (err) {
+        console.warn('Gagal menampilkan toast:', err);
+      }
+    }
+
+    document.querySelectorAll('.logo-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const name = card.getAttribute('data-name') || 'Layanan';
+        showToast(`Membuka ${name}...`);
       });
     });
+
+    const rosPortalIconLink = document.getElementById('ros-portal-icon-link');
+    if (rosPortalIconLink) {
+      rosPortalIconLink.addEventListener('click', () => {
+        showToast('Membuka ROS Pharmacist...');
+      });
+    }
   </script>
 </body>
 </html>
+```
