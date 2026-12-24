@@ -570,6 +570,8 @@
           id="rosLpPortalLink"
           class="ros-lp-portal-link ros-portal-item-link"
           href="https://rosmedikadigitaldata-crypto.github.io/LogPasienRosMedika/"
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label="Buka Webapp Log Pasien ROS"
         >
           <span class="ros-lp-logo-stage ros-portal-logo-stage" id="rosLpLogoStage">
@@ -655,9 +657,11 @@
           class="ros-portal-icon ros-portal-item-link"
           data-ros-portal-icon="true"
           href="https://rosmedikadigitaldata-crypto.github.io/TroopersAttendanceList/"
+          target="_blank"
+          rel="noopener noreferrer"
           data-logo-src=""
           data-logo-alt="Buka Absensi Event ROS"
-          data-open-mode="self"
+          data-open-mode="blank"
           data-delay="780"
           data-bubble-count="36"
           data-auto-color="true"
@@ -779,7 +783,7 @@
       const ROS_LP_PATH =
         'M18 8H84C103 8 113 17 113 31.5C113 46 103 55 84 55H6V24.5L18 8ZM25 23.5V39.5H81C90 39.5 94 36.5 94 31.5C94 26.5 90 23.5 81 23.5H25ZM6 60.5H26V82H6V60.5ZM56 60.5H79L113 82H85L56 60.5ZM180 7.5C217 7.5 237 19.5 237 45C237 70.5 217 82.5 180 82.5C143 82.5 123 70.5 123 45C123 19.5 143 7.5 180 7.5ZM180 24C157 24 144 30.5 144 45C144 59.5 157 66 180 66C203 66 216 59.5 216 45C216 30.5 203 24 180 24ZM260 8H324C343 8 352 15.5 352 28.5H332C332 24.5 329 23 321 23H274C268 23 266 25.5 266 29.5C266 33.5 269 35.5 277 35.5H323C344 35.5 354 44.5 354 59C354 73.5 343 82 321 82H247L259 65.5H321C329 65.5 333 63 333 58.5C333 54 329 51.5 321 51.5H275C256 51.5 248 43 248 29V24L260 8Z';
       const NAV_DELAY_MS = 680;
-      const OPEN_IN_NEW_TAB = false;
+      const OPEN_IN_NEW_TAB = true;
 
       function initRosLogPasienPortal() {
         const link = document.getElementById('rosLpPortalLink');
@@ -790,6 +794,13 @@
         const canvas = document.getElementById('rosLpDissolveCanvas');
         const overlay = document.getElementById('rosLpTransitionOverlay');
         if (!link || !stage || !svg || !group || !canvas || !overlay) return;
+
+        if (OPEN_IN_NEW_TAB) {
+          link.setAttribute('target', '_blank');
+          link.setAttribute('rel', 'noopener noreferrer');
+        } else {
+          link.removeAttribute('target');
+        }
 
         if (overlay.parentElement !== document.body) {
           document.body.appendChild(overlay);
@@ -1008,6 +1019,32 @@
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
             return;
           }
+
+          if (OPEN_IN_NEW_TAB) {
+            // Biarkan tautan native target="_blank" berjalan sinkron agar tidak diblokir popup blocker
+            if (isNavigating) return;
+            isNavigating = true;
+
+            const rect = stage.getBoundingClientRect();
+            const ox = rect.left + rect.width / 2;
+            const oy = rect.top + rect.height / 2;
+
+            overlay.style.setProperty('--ros-lp-ox', `${ox}px`);
+            overlay.style.setProperty('--ros-lp-oy', `${oy}px`);
+
+            if (!reduceMotion) {
+              resizeCanvas();
+              spawnParticles(36);
+              ensureLoop();
+            }
+
+            void overlay.offsetWidth;
+            overlay.classList.add('is-active');
+
+            navTimer = setTimeout(resetPortalState, reduceMotion ? 160 : NAV_DELAY_MS + 220);
+            return;
+          }
+
           e.preventDefault();
           if (isNavigating) return;
           isNavigating = true;
@@ -1030,12 +1067,7 @@
           overlay.classList.add('is-active');
 
           navTimer = setTimeout(() => {
-            if (OPEN_IN_NEW_TAB) {
-              window.open(targetUrl, '_blank', 'noopener,noreferrer');
-              setTimeout(resetPortalState, 300);
-            } else {
-              window.location.href = targetUrl;
-            }
+            window.location.href = targetUrl;
           }, reduceMotion ? 100 : NAV_DELAY_MS);
         });
       }
@@ -1759,7 +1791,7 @@
         const targetUrl = anchor.getAttribute('href') || 'https://rosmedikadigitaldata-crypto.github.io/TroopersAttendanceList/';
         const logoSrc = (anchor.getAttribute('data-logo-src') || '').trim();
         const logoAlt = (anchor.getAttribute('data-logo-alt') || 'Buka Absensi Event ROS').trim();
-        const openMode = (anchor.getAttribute('data-open-mode') || 'self').trim().toLowerCase();
+        const openMode = (anchor.getAttribute('data-open-mode') || 'blank').trim().toLowerCase();
         const delayMs = Math.max(0, parseInt(anchor.getAttribute('data-delay'), 10) || 780);
         const bubbleCount = Math.max(12, parseInt(anchor.getAttribute('data-bubble-count'), 10) || 36);
         const autoColor = anchor.getAttribute('data-auto-color') !== 'false';
